@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
             <div>
                 <h2 class="font-bold text-2xl text-teal-800 leading-tight">
                     {{ __('Edukasi & Informasi Kesehatan') }}
@@ -9,7 +9,7 @@
                     Pusat informasi dan panduan kesehatan terpercaya dari Dinas Kesehatan untuk balita, ibu hamil, dan lansia.
                 </p>
             </div>
-            <div class="inline-flex items-center gap-2 self-start sm:self-auto bg-teal-50 text-teal-700 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-teal-200/60">
+            <div class="inline-flex items-center gap-2 self-start md:self-auto bg-teal-50 text-teal-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-teal-200/60">
                 <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
                 <span>Sumber Resmi: Dinas Kesehatan</span>
             </div>

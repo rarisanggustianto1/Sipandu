@@ -38,7 +38,7 @@
             <!-- Sidebar Navigation (w-64 / w-72, relative/sticky flex item on desktop) -->
             @include('layouts.navigation')
 
-            <!-- Main Content Area: flex-1 flex flex-col h-screen overflow-hidden min-w-0 bg-gray-50/50 -->
+            <!-- Main Content Area: flex-1 flex flex-col h-screen overflow-hidden min-w-0 -->
             <div class="flex-1 flex flex-col h-screen overflow-hidden min-w-0 bg-gray-50/50">
 
                 <!-- Mobile Top Bar (Only visible on small devices) -->
@@ -68,7 +68,7 @@
                     </header>
                 @endisset
 
-                <!-- Scrollable Main Container: flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 -->
+                <!-- Scrollable Main Container: flex-1 overflow-y-auto p-6 -->
                 <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                     <!-- Flash Messages Notification -->
                     @if (session('status'))

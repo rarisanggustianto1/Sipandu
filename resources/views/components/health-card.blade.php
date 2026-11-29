@@ -73,8 +73,8 @@
     $isFamilyRecord = request()->routeIs('peserta.data.show');
 @endphp
 
-<div class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-    <header class="sticky top-0 z-10 -mx-4 -mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+<div class="space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <a href="{{ $backUrl }}" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-800 transition hover:text-teal-950">
             <span aria-hidden="true">←</span> {{ $backLabel }}
         </a>

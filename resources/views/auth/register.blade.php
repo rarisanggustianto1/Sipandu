@@ -1,66 +1,81 @@
 @extends('layouts.app')
 
-@section('title', '— Daftar User Posyandu')
+@section('title', '— Daftar Keluarga')
 
 @section('content')
-<div class="mx-auto max-w-md rounded-lg bg-white p-6 shadow">
-    <h1 class="mb-1 text-xl font-bold">Daftar User Posyandu</h1>
-    <p class="mb-4 text-sm text-gray-600">
-        Pendaftaran akun kader posyandu dilakukan oleh Dinas Kesehatan.
+<div class="mx-auto max-w-xl rounded-lg bg-white p-6 shadow">
+    <h1 class="mb-2 text-xl font-bold">Daftar akun keluarga</h1>
+    <p class="mb-6 text-sm text-gray-600">
+        Buat akun dengan Nomor KK dan password pilihan Anda. Setelah masuk, tambahkan anggota keluarga agar dapat dimonitoring oleh Kader Posyandu.
     </p>
 
-    <form method="POST" action="{{ route('puskesmas.kader.store') }}" class="space-y-4">
+    <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
 
         <div>
-            <label for="name" class="block text-sm font-medium">Nama Lengkap</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required
+            <label for="no_kk" class="block text-sm font-medium">Nomor KK</label>
+            <input id="no_kk" name="no_kk" type="text" value="{{ old('no_kk') }}" required maxlength="16"
+                   inputmode="numeric" pattern="[0-9]{16}" autocomplete="off"
                    class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+            @error('no_kk') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <div>
-            <label for="email" class="block text-sm font-medium">Email</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" required
+            <label for="nama_kepala_keluarga" class="block text-sm font-medium">Nama kepala keluarga</label>
+            <input id="nama_kepala_keluarga" name="nama_kepala_keluarga" type="text"
+                   value="{{ old('nama_kepala_keluarga') }}" required autocomplete="name"
                    class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
-        </div>
-
-        <div>
-            <label for="role" class="block text-sm font-medium">Role</label>
-            <select name="role" id="role" class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
-                {{-- Pendaftaran role lain menyusul: form tiap role berbeda-beda --}}
-                <option value="kader" selected>Kader Posyandu</option>
-            </select>
+            @error('nama_kepala_keluarga') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <div>
             <label for="posyandu_id" class="block text-sm font-medium">Posyandu</label>
-            <select name="posyandu_id" id="posyandu_id" required
-                    class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
-                <option value="">— Pilih Posyandu —</option>
-                @foreach ($posyandus as $posyandu)
-                    <option value="{{ $posyandu->id }}" {{ old('posyandu_id') == $posyandu->id ? 'selected' : '' }}>
-                        {{ $posyandu->nama_posyandu }}
+            <select id="posyandu_id" name="posyandu_id" required class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+                <option value="">Pilih Posyandu</option>
+                @foreach ($posyandu as $item)
+                    <option value="{{ $item->id }}" @selected(old('posyandu_id') == $item->id)>
+                        {{ $item->nama_posyandu }} · {{ $item->kelurahan }}
                     </option>
                 @endforeach
             </select>
+            @error('posyandu_id') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <div>
-            <label for="password" class="block text-sm font-medium">Kata Sandi</label>
-            <input type="password" name="password" id="password" required
-                   class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+            <label for="alamat" class="block text-sm font-medium">Alamat</label>
+            <textarea id="alamat" name="alamat" rows="2" required
+                      class="mt-1 w-full rounded-md border-gray-300 shadow-sm">{{ old('alamat') }}</textarea>
+            @error('alamat') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <div>
-            <label for="password_confirmation" class="block text-sm font-medium">Ulangi Kata Sandi</label>
-            <input type="password" name="password_confirmation" id="password_confirmation" required
-                   class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+            <label for="no_telepon" class="block text-sm font-medium">Nomor telepon (opsional)</label>
+            <input id="no_telepon" name="no_telepon" type="tel" value="{{ old('no_telepon') }}"
+                   autocomplete="tel" class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+            @error('no_telepon') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit"
-                class="w-full rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
-            Daftarkan
+        <div>
+            <label for="password" class="block text-sm font-medium">Buat password</label>
+            <input id="password" name="password" type="password" required autocomplete="new-password"
+                   class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+            @error('password') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label for="password_confirmation" class="block text-sm font-medium">Ulangi password</label>
+            <input id="password_confirmation" name="password_confirmation" type="password" required
+                   autocomplete="new-password" class="mt-1 w-full rounded-md border-gray-300 shadow-sm">
+        </div>
+
+        <button type="submit" class="w-full rounded-md bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">
+            Daftar akun keluarga
         </button>
     </form>
+
+    <p class="mt-4 text-sm text-gray-600">
+        Sudah memiliki akun?
+        <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:text-blue-700">Masuk</a>.
+    </p>
 </div>
 @endsection

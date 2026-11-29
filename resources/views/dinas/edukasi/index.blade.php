@@ -323,16 +323,11 @@
 <div id="edukasi-read-modal" class="edukasi-modal-backdrop" onclick="if(event.target === this) closeEdukasiModal()">
     <div class="edukasi-modal-box">
         {{-- Header Modal --}}
-        <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div class="flex items-center border-b border-slate-100 px-6 py-4">
             <div class="flex flex-wrap items-center gap-2">
                 <span id="modal-edu-kategori" class="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800"></span>
                 <span id="modal-edu-status" class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-600"></span>
             </div>
-            <button type="button"
-                    onclick="closeEdukasiModal()"
-                    class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                Tutup
-            </button>
         </div>
 
         {{-- Konten Scrollable --}}

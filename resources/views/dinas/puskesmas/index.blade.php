@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Puskesmas - SIPANDU</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     
 <style>
@@ -23,6 +24,11 @@
         color: #222222;
         padding: 20px 40px;
         border-bottom: 1px solid #dddddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
     }
 
     .navbar h2 {
@@ -104,9 +110,7 @@
 </head>
 <body>
 
-    <div class="navbar">
-        <h2>SIPANDU | Dinas Kesehatan</h2>
-    </div>
+    @include('dinas.partials.header')
 
     <div class="container">
 

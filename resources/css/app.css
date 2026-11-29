@@ -1,3 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --sipandu-canvas: #f1f5f9;
+    --sipandu-surface: #ffffff;
+    --sipandu-border: #e2e8f0;
+    --sipandu-heading: #0f172a;
+    --sipandu-muted: #64748b;
+    --sipandu-primary: #0f766e;
+    --sipandu-primary-hover: #115e59;
+    --sipandu-primary-soft: #f0fdfa;
+}
+
+form :is(
+    input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='submit'], [type='reset'], [type='button'], [type='image']),
+    select,
+    textarea
+) {
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+form :is(
+    input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='submit'], [type='reset'], [type='button'], [type='image']),
+    select,
+    textarea
+):focus {
+    border-color: #0f766e;
+    outline: 3px solid rgb(15 118 110 / 16%);
+    outline-offset: 1px;
+}
+
+form :is(
+    input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='submit'], [type='reset'], [type='button'], [type='image']),
+    select,
+    textarea
+)::placeholder {
+    color: #94a3b8;
+}
+
+/* Sembunyikan penanda segitiga bawaan browser pada <summary> (folder sidebar) */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary {
+    list-style: none;
+}
+
+[x-cloak] {
+    display: none !important;
+}

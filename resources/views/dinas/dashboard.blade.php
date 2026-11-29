@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard Dinas Kesehatan - SIPANDU</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         * {
@@ -153,23 +154,7 @@
 
 <body>
 
-    <header class="navbar">
-        <h2>SIPANDU | Dinas Kesehatan</h2>
-
-        <nav class="nav-links">
-            <a href="{{ route('dinas.dashboard') }}">
-                Dashboard
-            </a>
-
-            <a href="{{ route('dinas.puskesmas.index') }}">
-                Puskesmas
-            </a>
-
-            <a href="{{ route('dinas.edukasi.index') }}">
-                Edukasi
-            </a>
-        </nav>
-    </header>
+    @include('dinas.partials.header')
 
     <main class="container">
 

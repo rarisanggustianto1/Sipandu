@@ -2,7 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Dinas\DinasKesehatan;
+use App\Models\Peserta\Keluarga;
+use App\Models\Puskesmas\Pengaduan;
+use App\Models\Puskesmas\Posyandu;
+use App\Models\Puskesmas\Puskesmas;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,9 +17,9 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password', 'role', 'dinas_kesehatan_id', 'puskesmas_id', 'posyandu_id', 'keluarga_id'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
-    
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -29,6 +35,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function dinasKesehatan()
+    {
+        return $this->belongsTo(DinasKesehatan::class, 'dinas_kesehatan_id');
+    }
+
     public function puskesmas()
     {
         return $this->belongsTo(Puskesmas::class);
@@ -37,6 +48,11 @@ class User extends Authenticatable
     public function posyandu()
     {
         return $this->belongsTo(Posyandu::class);
+    }
+
+    public function keluarga()
+    {
+        return $this->belongsTo(Keluarga::class);
     }
 
     public function pengaduans()

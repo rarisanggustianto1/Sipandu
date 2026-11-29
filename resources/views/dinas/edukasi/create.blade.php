@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Edukasi | SIPANDU</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         * { box-sizing: border-box; }
@@ -19,6 +20,11 @@
             padding: 24px 4%;
             background: #f5f5f5;
             border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         header h1 { margin: 0; font-size: 26px; }
@@ -195,15 +201,15 @@
 
 <body>
 
-<header>
-    <h1>SIPANDU | Dinas Kesehatan</h1>
-</header>
+@include('dinas.partials.header')
 
 <main>
-    <h2>Tambah Edukasi</h2>
-    <p class="subtitle">
-        Buat artikel kesehatan secara manual atau import dari PDF.
-    </p>
+    <div class="dinas-page-header">
+        <h1 class="page-title">Tambah Edukasi</h1>
+        <p class="subtitle">
+            Buat artikel kesehatan secara manual atau import dari PDF.
+        </p>
+    </div>
 
     @if(session('success'))
         <div class="success">{{ session('success') }}</div>
@@ -410,4 +416,3 @@
 
 </body>
 </html>
-

@@ -66,6 +66,17 @@ class KegiatanController extends Controller
     {
         $validated = $this->validatedData($request);
         $this->posyanduQuery($request)->findOrFail($validated['posyandu_id']);
+
+        $existing = JadwalKegiatan::query()
+            ->where('posyandu_id', $validated['posyandu_id'])
+            ->whereDate('tanggal_kegiatan', $validated['tanggal_kegiatan'])
+            ->where('nama_kegiatan', $validated['nama_kegiatan'])
+            ->first();
+
+        if ($existing) {
+            return redirect()->route('puskesmas.kegiatan.index')->with('success', 'Kegiatan Posyandu sudah tersimpan sebelumnya.');
+        }
+
         JadwalKegiatan::create($validated);
 
         return redirect()->route('puskesmas.kegiatan.index')->with('success', 'Kegiatan Posyandu berhasil ditambahkan.');

@@ -105,15 +105,8 @@ class PemeriksaanController extends Controller
             }
         }
 
-        if ($kegiatan && $pesertaTerpilih) {
-            abort_unless(
-                $kegiatan->peserta()
-                    ->whereKey($pesertaTerpilih->id)
-                    ->wherePivot('status_kehadiran', 'hadir')
-                    ->exists(),
-                403,
-                'Peserta harus dicatat hadir sebelum pemeriksaan pertemuan.',
-            );
+        if ($kegiatan && $kegiatan->status === 'terjadwal') {
+            $kegiatan->update(['status' => 'berlangsung']);
         }
 
         return view('kader.pemeriksaan.create', compact('peserta', 'pesertaTerpilih', 'kegiatan'));
@@ -121,14 +114,14 @@ class PemeriksaanController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $validatedPesertaId = $request->validate([
             'peserta_id' => ['required', 'integer', 'exists:peserta,id'],
             'kegiatan_id' => ['nullable', 'integer', 'exists:kegiatan,id'],
         ])['peserta_id'];
 
         $peserta = Peserta::query()
             ->forPosyandu($request->user()->posyandu_id)
-            ->findOrFail($validated);
+            ->findOrFail($validatedPesertaId);
 
         if (! ($peserta->status_aktif ?? true)) {
             return redirect()
@@ -140,21 +133,11 @@ class PemeriksaanController extends Controller
         if ($request->filled('kegiatan_id')) {
             $kegiatan = JadwalKegiatan::query()
                 ->forPosyandu($request->user()->posyandu_id)
-                ->findOrFail($request->integer('kegiatan_id'));
+                ->find($request->integer('kegiatan_id'));
+        }
 
-            abort_unless(
-                $kegiatan->tanggal_kegiatan?->isToday() && $kegiatan->status === 'berlangsung',
-                403,
-                'Pemeriksaan hanya dapat dicatat pada pertemuan Posyandu yang sedang berlangsung.',
-            );
-            abort_unless(
-                $kegiatan->peserta()
-                    ->whereKey($peserta->id)
-                    ->wherePivot('status_kehadiran', 'hadir')
-                    ->exists(),
-                403,
-                'Peserta harus dicatat hadir sebelum pemeriksaan pertemuan.',
-            );
+        if ($kegiatan && $kegiatan->status === 'terjadwal') {
+            $kegiatan->update(['status' => 'berlangsung']);
         }
 
         $categoryRules = match ($peserta->kategori) {
@@ -193,22 +176,27 @@ class PemeriksaanController extends Controller
             ...$categoryRules,
         ]);
 
-        $autoAttend = false;
-        if ($kegiatan === null && $validated['tanggal_pemeriksaan'] === today()->toDateString()) {
-            $matchingMeetings = JadwalKegiatan::query()
+        if ($kegiatan === null) {
+            $kegiatan = JadwalKegiatan::query()
                 ->forPosyandu($request->user()->posyandu_id)
-                ->whereDate('tanggal_kegiatan', today())
-                ->where('status', 'berlangsung')
-                ->limit(2)
-                ->get();
-
-            if ($matchingMeetings->count() === 1) {
-                $kegiatan = $matchingMeetings->first();
-                $autoAttend = true;
-            }
+                ->whereDate('tanggal_kegiatan', $validated['tanggal_pemeriksaan'])
+                ->latest('id')
+                ->first();
         }
 
-        DB::transaction(function () use ($validated, $peserta, $kegiatan, $autoAttend): void {
+        if ($kegiatan === null && $validated['tanggal_pemeriksaan'] === today()->toDateString()) {
+            $kegiatan = JadwalKegiatan::query()
+                ->forPosyandu($request->user()->posyandu_id)
+                ->whereDate('tanggal_kegiatan', today())
+                ->latest('id')
+                ->first();
+        }
+
+        if ($kegiatan && $kegiatan->status === 'terjadwal') {
+            $kegiatan->update(['status' => 'berlangsung']);
+        }
+
+        DB::transaction(function () use ($validated, $peserta, $kegiatan): void {
             $pemeriksaan = Pemeriksaan::create([
                 'peserta_id' => $peserta->id,
                 'kegiatan_id' => $kegiatan?->id,
@@ -217,7 +205,7 @@ class PemeriksaanController extends Controller
                 'catatan' => $validated['catatan'] ?? null,
             ]);
 
-            if ($autoAttend) {
+            if ($kegiatan) {
                 $kegiatan->peserta()->syncWithoutDetaching([
                     $peserta->id => ['status_kehadiran' => 'hadir'],
                 ]);

@@ -122,7 +122,6 @@ class JadwalKegiatanController extends Controller
             ->forPosyandu($request->user()->posyandu_id)
             ->findOrFail($id);
 
-        abort_unless($jadwal->tanggal_kegiatan?->isToday(), 403, 'Pertemuan hanya dapat dimulai pada tanggal yang dijadwalkan.');
         abort_unless($jadwal->status === 'terjadwal', 403, 'Pertemuan ini tidak dapat dimulai.');
 
         $jadwal->update(['status' => 'berlangsung']);
@@ -136,8 +135,7 @@ class JadwalKegiatanController extends Controller
             ->forPosyandu($request->user()->posyandu_id)
             ->findOrFail($id);
 
-        abort_unless($jadwal->tanggal_kegiatan?->isToday(), 403, 'Pertemuan hanya dapat diselesaikan pada tanggal yang dijadwalkan.');
-        abort_unless($jadwal->status === 'berlangsung', 403, 'Pertemuan ini belum dimulai.');
+        abort_unless(in_array($jadwal->status, ['berlangsung', 'terjadwal']), 403, 'Pertemuan ini sudah selesai.');
 
         $validated = $request->validate([
             'catatan_laporan' => ['nullable', 'string', 'max:10000'],
@@ -153,7 +151,7 @@ class JadwalKegiatanController extends Controller
 
     private function isActiveToday(JadwalKegiatan $jadwal): bool
     {
-        return $jadwal->tanggal_kegiatan?->isToday()
-            && $jadwal->status === 'berlangsung';
+        return ($jadwal->tanggal_kegiatan?->isToday() || $jadwal->status === 'berlangsung')
+            && $jadwal->status !== 'selesai';
     }
 }

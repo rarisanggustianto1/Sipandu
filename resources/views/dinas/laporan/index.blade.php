@@ -192,13 +192,13 @@
                                 {{ $item->puskesmas->nama_puskesmas ?? $item->puskesmas->name ?? '-' }}
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-600">
-                                {{ $item->jumlah_pertemuan ?? $item->pertemuan ?? 0 }}
+                                {{ $item->jumlah_pertemuan ?? $item->pertemuan ?? data_get($item->data, 'ringkasan.jumlah_pertemuan', 0) }}
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-600">
-                                {{ $item->jumlah_peserta ?? $item->peserta_hadir ?? 0 }}
+                                {{ $item->jumlah_peserta ?? $item->peserta_hadir ?? data_get($item->data, 'ringkasan.peserta_hadir', 0) }}
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-600">
-                                {{ $item->jumlah_pemeriksaan ?? $item->pemeriksaan ?? 0 }}
+                                {{ $item->jumlah_pemeriksaan ?? $item->pemeriksaan ?? data_get($item->data, 'ringkasan.pemeriksaan', 0) }}
                             </td>
                             <td class="whitespace-nowrap px-5 py-4 text-slate-600">
                                 {{ $dikirimAt ? \Carbon\Carbon::parse($dikirimAt)->format('d-m-Y') : '-' }}

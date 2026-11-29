@@ -96,7 +96,11 @@
                                     </td>
                                     <td class="px-4 py-3">
                                         @if ($statusKehadiran === 'hadir')
-                                            <a href="{{ route('kader.pemeriksaan.create', ['peserta_id' => $anggota->id, 'kegiatan_id' => $jadwal->id]) }}" class="text-xs font-semibold text-teal-700 hover:underline">Catat pemeriksaan</a>
+                                            @if ($anggota->status_aktif ?? true)
+                                                <a href="{{ route('kader.pemeriksaan.create', ['peserta_id' => $anggota->id, 'kegiatan_id' => $jadwal->id]) }}" class="text-xs font-semibold text-teal-700 hover:underline">Catat pemeriksaan</a>
+                                            @else
+                                                <span class="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Nonaktif</span>
+                                            @endif
                                         @else
                                             <span class="text-xs text-slate-400">Tandai hadir dulu</span>
                                         @endif

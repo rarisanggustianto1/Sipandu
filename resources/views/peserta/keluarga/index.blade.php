@@ -1,16 +1,15 @@
 <x-app-layout>
-    <div class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-6">
+        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-                <p class="text-sm text-slate-500">Posyandu {{ $keluarga->posyandu->nama_posyandu }}</p>
-                <h1 class="mt-1 text-2xl font-black text-slate-800">Keluarga {{ $keluarga->nama_kepala_keluarga }}</h1>
-                <p class="mt-1 text-sm text-slate-600">No. KK {{ $keluarga->no_kk }} · {{ $keluarga->alamat }}</p>
+                <h1 class="text-2xl font-black text-slate-800">Anggota Keluarga</h1>
+                <p class="mt-1 text-sm text-slate-500">No. KK {{ $keluarga->no_kk }} · {{ $keluarga->alamat }}</p>
             </div>
-            <div class="flex gap-2">
-                <a href="{{ route('peserta.keluarga.edit', $keluarga) }}" class="rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700">Edit profil</a>
-                <a href="{{ route('peserta.data.create') }}" class="rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Tambah anggota</a>
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('peserta.keluarga.edit', $keluarga) }}" class="rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-200">Edit profil</a>
+                <a href="{{ route('peserta.data.create') }}" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800">Tambah anggota</a>
             </div>
-        </div>
+        </header>
 
         @if (session('success'))
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">{{ session('success') }}</div>

@@ -26,15 +26,25 @@
             @include('layouts.partials.sidebar')
 
             <div class="flex h-dvh min-w-0 flex-1 flex-col overflow-hidden">
-                <main class="relative mx-auto h-dvh w-full min-h-0 min-w-0 max-w-7xl flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-16 lg:px-8 lg:py-6">
-                    <button type="button"
-                            data-sidebar-open
-                            class="fixed left-4 top-4 z-20 rounded-lg border border-gray-200 bg-white p-2 text-gray-700 shadow-sm transition-colors hover:bg-gray-50 lg:hidden"
-                            aria-label="Buka menu navigasi"
-                            aria-controls="sidebar"
-                            aria-expanded="false">
-                        <x-puskesmas.icon name="menu" class="h-5 w-5" />
-                    </button>
+                {{-- Topbar untuk layar kecil (< 1024px) --}}
+                <header class="flex h-14 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 lg:hidden">
+                    <div class="flex items-center gap-3">
+                        <button type="button"
+                                data-sidebar-open
+                                class="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                aria-label="Buka menu navigasi"
+                                aria-controls="sidebar"
+                                aria-expanded="false">
+                            <x-puskesmas.icon name="menu" class="h-5 w-5" />
+                        </button>
+                        <span class="text-base font-bold text-teal-800">SIPANDU</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-600">{{ auth()->user()->name }}</span>
+                    </div>
+                </header>
+
+                <main class="relative mx-auto w-full min-h-0 min-w-0 max-w-7xl flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-6 lg:px-8 lg:py-6">
                     @include('layouts.partials.flash')
                     @isset($header)
                         <div class="mb-6 border-b border-gray-200 pb-4">

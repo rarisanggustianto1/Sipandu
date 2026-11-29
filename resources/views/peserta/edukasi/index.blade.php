@@ -1,21 +1,4 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="font-bold text-2xl text-teal-800 leading-tight">
-                    {{ __('Edukasi & Informasi Kesehatan') }}
-                </h2>
-                <p class="text-xs text-gray-500 mt-1">
-                    Pusat informasi dan panduan kesehatan terpercaya dari Dinas Kesehatan untuk balita, ibu hamil, dan lansia.
-                </p>
-            </div>
-            <div class="inline-flex items-center gap-2 self-start sm:self-auto bg-teal-50 text-teal-700 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-teal-200/60">
-                <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                <span>Sumber Resmi: Dinas Kesehatan</span>
-            </div>
-        </div>
-    </x-slot>
-
     @php
         // Ambil filter kategori aktif dari request
         $activeCategory = request('kategori', 'semua');
@@ -122,6 +105,18 @@
     @endphp
 
     <div class="space-y-6">
+        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div>
+                <h1 class="text-2xl font-black text-slate-800">Edukasi & Informasi Kesehatan</h1>
+                <p class="mt-1 text-sm text-slate-500">
+                    Pusat informasi dan panduan kesehatan terpercaya dari Dinas Kesehatan untuk balita, ibu hamil, dan lansia.
+                </p>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-teal-200/60 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700">
+                <span class="h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
+                <span>Sumber Resmi: Dinas Kesehatan</span>
+            </div>
+        </header>
 
         <!-- ── Banner Sorotan / Edukasi Utama ────────────────────────── -->
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-800 to-teal-600 text-white p-6 sm:p-8 shadow-sm">

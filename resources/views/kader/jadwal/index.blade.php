@@ -54,7 +54,7 @@
                                     </td>
                                     <td class="p-3.5 text-center">
                                         <a href="{{ route('kader.jadwal.show', $item) }}" class="font-semibold text-teal-700 hover:underline">
-                                            {{ $item->tanggal_kegiatan?->isToday() && in_array($item->status, ['terjadwal', 'berlangsung'], true) ? 'Buka pertemuan →' : 'Lihat laporan →' }}
+                                            {{ in_array($item->status, ['terjadwal', 'berlangsung'], true) ? 'Buka pertemuan →' : 'Lihat laporan →' }}
                                         </a>
                                     </td>
                                 </tr>

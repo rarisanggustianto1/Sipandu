@@ -13,7 +13,7 @@
         <div class="rounded-lg bg-rose-50 p-4 text-sm text-rose-800"><p class="font-semibold">Periksa kembali data kegiatan:</p><ul class="mt-1 list-inside list-disc">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
     @endif
 
-    <form method="POST" action="{{ isset($kegiatan) ? route('puskesmas.kegiatan.update', $kegiatan) : route('puskesmas.kegiatan.store') }}" class="space-y-4 rounded-xl bg-white p-5 shadow-sm sm:p-6">
+    <form method="POST" action="{{ isset($kegiatan) ? route('puskesmas.kegiatan.update', $kegiatan) : route('puskesmas.kegiatan.store') }}" onsubmit="this.querySelector('button[type=submit]').disabled = true;" class="space-y-4 rounded-xl bg-white p-5 shadow-sm sm:p-6">
         @csrf
         @if (isset($kegiatan)) @method('PUT') @endif
         <label class="block text-sm font-semibold text-gray-700">Posyandu

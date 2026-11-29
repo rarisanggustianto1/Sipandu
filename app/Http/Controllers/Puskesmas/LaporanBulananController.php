@@ -147,7 +147,10 @@ class LaporanBulananController extends Controller
         $meetings = JadwalKegiatan::query()
             ->whereHas('posyandu', fn (Builder $query) => $query
                 ->where('puskesmas_id', $puskesmasId))
-            ->where('status', 'selesai')
+            ->where(function (Builder $query): void {
+                $query->where('status', 'selesai')
+                    ->orWhereHas('pemeriksaans');
+            })
             ->whereBetween('tanggal_kegiatan', [
                 $period->toDateString(),
                 $period->endOfMonth()->toDateString(),

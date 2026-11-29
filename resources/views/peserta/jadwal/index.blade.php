@@ -1,14 +1,9 @@
 <x-app-layout>
-    <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-                <a href="{{ route('peserta.dashboard') }}" class="text-sm font-semibold text-teal-700 hover:underline">← Kembali ke dashboard</a>
-                <h1 class="mt-3 text-2xl font-black text-slate-800">Jadwal Posyandu</h1>
-                <p class="mt-1 text-sm text-slate-500">
-                    Jadwal mendatang untuk {{ $keluarga->posyandu->nama_posyandu }}.
-                </p>
-            </div>
-        </div>
+    <div class="space-y-6">
+        <header class="border-b border-slate-200 pb-4">
+            <h1 class="text-2xl font-black text-slate-800">Jadwal Posyandu</h1>
+            <p class="mt-1 text-sm text-slate-500">Jadwal mendatang untuk {{ $keluarga->posyandu->nama_posyandu }}.</p>
+        </header>
 
         <section class="space-y-4" aria-label="Daftar jadwal Posyandu mendatang">
             @forelse ($jadwal as $item)

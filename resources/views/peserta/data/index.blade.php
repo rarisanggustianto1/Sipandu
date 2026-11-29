@@ -1,6 +1,6 @@
 <x-app-layout>
-    <div class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <header class="sticky top-0 z-10 -mx-4 -mt-8 border-b border-slate-200 bg-slate-50/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+    <div class="space-y-6">
+        <header class="border-b border-slate-200 pb-4">
             <h1 class="text-2xl font-black text-slate-800">Rekam medis keluarga</h1>
             <p class="mt-1 text-sm text-slate-500">Riwayat pemeriksaan terbaru untuk anggota keluarga Anda.</p>
         </header>

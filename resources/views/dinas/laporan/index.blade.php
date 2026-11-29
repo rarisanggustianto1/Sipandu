@@ -1,347 +1,235 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan | SIPANDU</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            box-sizing: border-box;
+@section('title', '— Laporan Kesehatan Wilayah')
+
+@section('content')
+<style>
+    /* Hilangkan celah atas bawaan <main> agar navbar mentok paling atas seperti halaman lainnya */
+    @media (min-width: 1024px) {
+        main:has(.dinas-sticky-header) {
+            padding-top: 0 !important;
         }
+    }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #fff;
-            color: #222;
+    /* Navbar statis mentok di paling atas & tetap diam saat di-scroll */
+    .dinas-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 -1rem 1.5rem -1rem;
+        background-color: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e2e8f0;
+    }
+    @media (min-width: 1024px) {
+        .dinas-sticky-header {
+            margin: 0 -2rem 1.75rem -2rem;
         }
+    }
+</style>
 
-        header {
-            background: white;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 22px 5%;
-        }
+@php
+    $daftarLaporan = $laporans ?? $laporan ?? collect();
+    $daftarPuskesmas = $puskesmasList ?? $puskesmas ?? collect();
+    $hitungTotalLaporan = $totalLaporan ?? (method_exists($daftarLaporan, 'total') ? $daftarLaporan->total() : $daftarLaporan->count());
+    $hitungPuskesmasTerlibat = $puskesmasTerlibat ?? $daftarLaporan->pluck('puskesmas_id')->filter()->unique()->count();
+@endphp
 
-        header h1 {
-            margin: 0;
-            font-size: 23px;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .page-title {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #666;
-            margin-bottom: 28px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-
-        .card h3 {
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-
-        .filters {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #d1d5db;
-            border-radius: 7px;
-            font: inherit;
-            background: white;
-        }
-
-        .filter-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 22px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 11px 18px;
-            border-radius: 7px;
-            border: 1px solid #d1d5db;
-            background: white;
-            color: #374151;
-            font: inherit;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: #333;
-            border-color: #333;
-            color: white;
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .summary-card {
-            background: white;
-            padding: 24px;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-        }
-
-        .summary-card p {
-            margin: 0 0 12px;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .summary-card h2 {
-            margin: 0;
-            font-size: 30px;
-        }
-
-        .table-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .table-header h3 {
-            margin: 0;
-        }
-
-        .table-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
-
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        th {
-            background: #f5f5f5;
-            color: #333;
-            font-weight: 600;
-        }
-
-        .empty {
-            padding: 40px 15px;
-            text-align: center;
-            color: #64748b;
-        }
-
-        .back {
-            display: inline-block;
-            margin-top: 5px;
-            color: #333;
-            text-decoration: none;
-        }
-
-        @media (max-width: 768px) {
-            .filters,
-            .summary {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h1>SIPANDU | Dinas Kesehatan</h1>
-</header>
-
-<main>
-    <h2 class="page-title">Laporan Kesehatan Wilayah</h2>
-    <p class="subtitle">
-        Lihat dan rekap laporan kegiatan Posyandu berdasarkan
-        wilayah binaan Puskesmas.
-    </p>
-
-    <!-- FILTER LAPORAN -->
-    <div class="card">
-        <h3>Filter Laporan</h3>
-
-        <form method="GET"
-              action="{{ route('dinas.laporan.index') }}">
-
-            <div class="filters">
-
-                <div>
-                    <label for="puskesmas">Puskesmas</label>
-                    <select name="puskesmas" id="puskesmas">
-                        <option value="">Semua Puskesmas</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="posyandu">Posyandu</label>
-                    <select name="posyandu" id="posyandu">
-                        <option value="">Semua Posyandu</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="jenis">Jenis Laporan</label>
-                    <select name="jenis" id="jenis">
-                        <option value="">Semua Jenis</option>
-                        <option value="pemeriksaan">Pemeriksaan</option>
-                        <option value="imunisasi">Imunisasi</option>
-                        <option value="kegiatan">Kegiatan Posyandu</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="tanggal_mulai">Tanggal Mulai</label>
-                    <input type="date"
-                           name="tanggal_mulai"
-                           id="tanggal_mulai"
-                           value="{{ request('tanggal_mulai') }}">
-                </div>
-
-                <div>
-                    <label for="tanggal_selesai">Tanggal Selesai</label>
-                    <input type="date"
-                           name="tanggal_selesai"
-                           id="tanggal_selesai"
-                           value="{{ request('tanggal_selesai') }}">
-                </div>
-
+<div class="pb-10">
+    {{-- NAVBAR STATIS --}}
+    <header class="dinas-sticky-header py-5 pl-16 pr-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Laporan Kesehatan Wilayah</h1>
+                <p class="mt-1 text-sm text-slate-500">Rekap bulanan kegiatan Posyandu yang telah dikirim oleh Puskesmas di wilayah Anda.</p>
             </div>
 
-            <div class="filter-actions">
-                <button type="submit" class="btn btn-primary">
+            {{-- Badge Status di Kanan Navbar --}}
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                    Sinkronisasi Real-Time
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">
+                    <svg class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    {{ now()->translatedFormat('d M Y') }}
+                </span>
+            </div>
+        </div>
+    </header>
+
+    {{-- TOMBOL KEMBALI DI KIRI BAWAH NAVBAR (TANPA IKON PANAH) --}}
+    <div class="mb-6 flex items-center justify-start">
+        <a href="{{ route('dinas.dashboard') }}"
+           class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900">
+            Kembali ke Dashboard
+        </a>
+    </div>
+
+    {{-- CARD FILTER LAPORAN --}}
+    <div class="mb-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-base font-bold text-slate-900">Filter Laporan</h2>
+
+        <form action="{{ url()->current() }}" method="GET">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {{-- Filter Puskesmas --}}
+                <div>
+                    <label for="puskesmas_id" class="block text-sm font-semibold text-slate-700">Puskesmas</label>
+                    <select id="puskesmas_id"
+                            name="puskesmas_id"
+                            class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20">
+                        <option value="">Semua Puskesmas</option>
+                        @foreach ($daftarPuskesmas as $pkm)
+                            <option value="{{ $pkm->id }}" {{ (string) request('puskesmas_id') === (string) $pkm->id ? 'selected' : '' }}>
+                                {{ $pkm->nama_puskesmas ?? $pkm->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                {{-- Filter Bulan --}}
+                <div>
+                    <label for="bulan" class="block text-sm font-semibold text-slate-700">Bulan</label>
+                    <select id="bulan"
+                            name="bulan"
+                            class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20">
+                        <option value="">Semua Bulan</option>
+                        @php
+                            $namaBulan = [
+                                1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+                                5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+                                9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+                            ];
+                        @endphp
+                        @foreach ($namaBulan as $angkaBulan => $labelBulan)
+                            <option value="{{ $angkaBulan }}" {{ (string) request('bulan') === (string) $angkaBulan ? 'selected' : '' }}>
+                                {{ $labelBulan }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                {{-- Filter Tahun --}}
+                <div>
+                    <label for="tahun" class="block text-sm font-semibold text-slate-700">Tahun</label>
+                    <input type="number"
+                           id="tahun"
+                           name="tahun"
+                           value="{{ request('tahun') }}"
+                           placeholder="Contoh: {{ now()->year }}"
+                           min="2020"
+                           max="2099"
+                           class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20">
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="submit"
+                        class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800">
                     Terapkan Filter
                 </button>
-
-                <a href="{{ route('dinas.laporan.index') }}"
-                   class="btn">
+                <a href="{{ url()->current() }}"
+                   class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900">
                     Reset
                 </a>
             </div>
         </form>
     </div>
 
-    <!-- RINGKASAN -->
-    <div class="summary">
-        <div class="summary-card">
-            <p>Total Laporan</p>
-            <h2>0</h2>
+    {{-- KARTU RINGKASAN STATISTIK --}}
+    <div class="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <p class="text-sm font-medium text-slate-500">Total Laporan</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ $hitungTotalLaporan }}</p>
         </div>
 
-        <div class="summary-card">
-            <p>Puskesmas Terlibat</p>
-            <h2>0</h2>
-        </div>
-
-        <div class="summary-card">
-            <p>Posyandu Terlibat</p>
-            <h2>0</h2>
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+            <p class="text-sm font-medium text-slate-500">Puskesmas Terlibat</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ $hitungPuskesmasTerlibat }}</p>
         </div>
     </div>
 
-    <!-- TABEL LAPORAN -->
-    <div class="card">
-
-        <div class="table-header">
-            <h3>Daftar Laporan</h3>
-
-            <div class="table-actions">
-                <button type="button" class="btn" disabled>
-                    Unduh PDF
-                </button>
-
-                <button type="button" class="btn" disabled>
-                    Unduh CSV
-                </button>
-            </div>
+    {{-- CARD TABEL DAFTAR LAPORAN BULANAN --}}
+    <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        <div class="border-b border-slate-100 px-6 py-4">
+            <h2 class="text-base font-bold text-slate-900">Daftar Laporan Bulanan</h2>
         </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                <thead class="bg-slate-50/90 text-xs font-bold uppercase tracking-wider text-slate-500">
                     <tr>
-                        <th>No.</th>
-                        <th>Tanggal</th>
-                        <th>Puskesmas</th>
-                        <th>Posyandu</th>
-                        <th>Jenis Laporan</th>
-                        <th>Jumlah Data</th>
-                        <th>Aksi</th>
+                        <th class="px-5 py-3.5">No.</th>
+                        <th class="px-5 py-3.5">Periode</th>
+                        <th class="px-5 py-3.5">Puskesmas</th>
+                        <th class="px-5 py-3.5">Pertemuan</th>
+                        <th class="px-5 py-3.5">Peserta Hadir</th>
+                        <th class="px-5 py-3.5">Pemeriksaan</th>
+                        <th class="px-5 py-3.5">Dikirim</th>
+                        @if ($daftarLaporan->isNotEmpty())
+                            <th class="px-5 py-3.5">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
-
-                <tbody>
-                    <tr>
-                        <td colspan="7">
-                            <div class="empty">
-                                Belum ada data laporan yang ditampilkan.
-                                <p>
-                                    Data akan muncul setelah halaman
-                                    terhubung dengan modul Kader dan Puskesmas.
-                                </p>
-                            </div>
-                        </td>
-                    </tr>
+                <tbody class="divide-y divide-slate-100 bg-white text-slate-700">
+                    @forelse ($daftarLaporan as $index => $item)
+                        @php
+                            $periodeTeks = $item->periode ?? null;
+                            if (!$periodeTeks && isset($item->bulan, $item->tahun)) {
+                                $periodeTeks = ($namaBulan[(int) $item->bulan] ?? $item->bulan) . ' ' . $item->tahun;
+                            }
+                            $dikirimAt = $item->dikirim_pada ?? $item->submitted_at ?? $item->created_at ?? null;
+                        @endphp
+                        <tr class="transition-colors hover:bg-slate-50/70">
+                            <td class="whitespace-nowrap px-5 py-4 font-medium text-slate-600">
+                                {{ method_exists($daftarLaporan, 'firstItem') ? $daftarLaporan->firstItem() + $index : $index + 1 }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4 font-medium text-slate-900">
+                                {{ $periodeTeks ?: '-' }}
+                            </td>
+                            <td class="px-5 py-4 text-slate-700">
+                                {{ $item->puskesmas->nama_puskesmas ?? $item->puskesmas->name ?? '-' }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">
+                                {{ $item->jumlah_pertemuan ?? $item->pertemuan ?? 0 }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">
+                                {{ $item->jumlah_peserta ?? $item->peserta_hadir ?? 0 }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">
+                                {{ $item->jumlah_pemeriksaan ?? $item->pemeriksaan ?? 0 }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4 text-slate-600">
+                                {{ $dikirimAt ? \Carbon\Carbon::parse($dikirimAt)->format('d-m-Y') : '-' }}
+                            </td>
+                            <td class="whitespace-nowrap px-5 py-4">
+                                @if (\Illuminate\Support\Facades\Route::has('dinas.laporan.show'))
+                                    <a href="{{ route('dinas.laporan.show', $item->id) }}"
+                                       class="inline-flex items-center justify-center rounded-xl border border-teal-200 bg-teal-50/50 px-3.5 py-1.5 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-100">
+                                        Detail
+                                    </a>
+                                @else
+                                    <span class="text-xs text-slate-400">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="px-6 py-10 text-center text-sm text-slate-500">
+                                Belum ada laporan terkirim pada filter tersebut.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
+
+        @if (method_exists($daftarLaporan, 'links') && $daftarLaporan->hasPages())
+            <div class="border-t border-slate-100 px-6 py-4">
+                {{ $daftarLaporan->links() }}
+            </div>
+        @endif
     </div>
-
-    <a href="{{ route('dinas.dashboard') }}" class="back">
-        ← Kembali ke Dashboard
-    </a>
-</main>
-
-</body>
-</html>
+</div>
+@endsection

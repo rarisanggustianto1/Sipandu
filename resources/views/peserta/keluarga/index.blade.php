@@ -37,7 +37,12 @@
                             <p class="text-slate-500">Belum ada pemeriksaan.</p>
                         @endif
                     </div>
-                    <a href="{{ route('peserta.data.show', $anggota) }}" class="inline-block text-sm font-semibold text-teal-800">Buka riwayat kesehatan →</a>
+                    <div class="flex items-center justify-between pt-1">
+                        <a href="{{ route('peserta.data.show', $anggota) }}" class="text-sm font-semibold text-teal-800 hover:underline">Buka riwayat kesehatan →</a>
+                        <a href="{{ route('peserta.data.edit', $anggota) }}" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                            Ubah Identitas
+                        </a>
+                    </div>
                 </article>
             @empty
                 <p class="rounded-2xl bg-white p-5 text-sm text-slate-500">Belum ada anggota keluarga terdaftar.</p>

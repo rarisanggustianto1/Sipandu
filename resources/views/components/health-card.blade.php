@@ -70,7 +70,8 @@
         'lansia' => 'bg-indigo-50 text-indigo-800 ring-indigo-200',
         default => 'bg-teal-50 text-teal-800 ring-teal-200',
     };
-    $isFamilyRecord = request()->routeIs('peserta.data.show');
+    $isFamilyRecord = request()->routeIs('peserta.data.*') || auth()->user()?->role === 'keluarga';
+    $isKader = in_array(auth()->user()?->role, ['kader', 'kader_posyandu']) || request()->routeIs('kader.*');
 @endphp
 
 <div class="space-y-6">
@@ -86,12 +87,86 @@
                 {{ $isFamilyRecord ? 'Riwayat pemeriksaan dan kegiatan Posyandu anggota keluarga.' : 'Riwayat pemeriksaan dan pemantauan kesehatan peserta.' }}
             </p>
         </div>
-        @if ($recordUrl)
-            <a href="{{ $recordUrl }}" class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
-                + Catat pemeriksaan
-            </a>
-        @endif
+        <div class="flex flex-wrap items-center gap-2">
+            @if ($isFamilyRecord)
+                <a href="{{ route('peserta.data.edit', $peserta) }}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50">
+                    ✎ Ubah Identitas
+                </a>
+            @elseif ($isKader)
+                <a href="{{ route('kader.peserta.edit', $peserta) }}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50">
+                    ✎ Ubah Identitas
+                </a>
+
+                @if ($peserta->status_aktif ?? true)
+                    <form method="POST" action="{{ route('kader.peserta.toggle-status', $peserta) }}" onsubmit="return confirm('Nonaktifkan peninjauan posyandu peserta ini? Anda dapat mengaktifkannya kembali sewaktu-waktu.')" class="inline">
+                        @csrf
+                        @method('PATCH')
+                        <input type="hidden" name="status_aktif" value="0">
+                        <input type="hidden" name="alasan_nonaktif" value="Dinonaktifkan oleh kader">
+                        <button type="submit" class="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 shadow-xs transition hover:bg-amber-100">
+                            Nonaktifkan Peserta
+                        </button>
+                    </form>
+                @else
+                    <form method="POST" action="{{ route('kader.peserta.toggle-status', $peserta) }}" class="inline">
+                        @csrf
+                        @method('PATCH')
+                        <input type="hidden" name="status_aktif" value="1">
+                        <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-teal-800">
+                            ✓ Aktifkan Kembali Peserta
+                        </button>
+                    </form>
+                @endif
+            @endif
+
+            @if ($recordUrl && ($peserta->status_aktif ?? true))
+                <a href="{{ $recordUrl }}" class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
+                    + Catat pemeriksaan
+                </a>
+            @endif
+        </div>
     </header>
+
+    @if (session('success'))
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-800">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if (!($peserta->status_aktif ?? true))
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-amber-900 shadow-xs">
+            <div class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="text-xs sm:text-sm">
+                    <p class="font-bold text-amber-950">Status: Peserta Nonaktif</p>
+                    <p class="mt-0.5 text-amber-800 leading-relaxed">
+                        Peserta tetap ada di data posyandu dan seluruh riwayat kartu kesehatannya dapat dilihat. Kader dapat mengaktifkan kembali status peserta sewaktu-waktu agar bisa mencatat pemeriksaan lagi.
+                        @if ($peserta->alasan_nonaktif)
+                            <span class="block mt-0.5 font-medium text-amber-900">Alasan nonaktif: {{ $peserta->alasan_nonaktif }}</span>
+                        @endif
+                    </p>
+                </div>
+            </div>
+            @if ($isKader)
+                <form method="POST" action="{{ route('kader.peserta.toggle-status', $peserta) }}" class="shrink-0">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status_aktif" value="1">
+                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-teal-800 transition">
+                        ✓ Aktifkan Kembali
+                    </button>
+                </form>
+            @endif
+        </div>
+    @endif
 
     <article class="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br {{ $kategoriWarna }} p-5 text-white shadow-lg sm:p-8">
         <div class="pointer-events-none absolute -right-14 -top-20 h-64 w-64 rounded-full border-[32px] border-white/10"></div>
@@ -120,6 +195,11 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-2xl font-extrabold sm:text-3xl">{{ $peserta->nama }}</h2>
                     <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold ring-1 ring-inset ring-white/25">{{ $peserta->label_kategori }}</span>
+                    @if (!($peserta->status_aktif ?? true))
+                        <span class="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-amber-950 shadow-xs ring-1 ring-inset ring-amber-300">
+                            Nonaktif{{ $peserta->alasan_nonaktif ? ' ('.$peserta->alasan_nonaktif.')' : '' }}
+                        </span>
+                    @endif
                 </div>
                 <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:max-w-2xl sm:grid-cols-4">
                     <div><dt class="text-xs text-white/70">NIK</dt><dd class="mt-0.5 font-semibold">{{ $peserta->nik }}</dd></div>
@@ -239,7 +319,12 @@
                         </div>
                     </div>
                     @if (request()->routeIs('kader.peserta.show'))
-                        <a href="{{ route('kader.pemeriksaan.show', $item) }}" class="text-sm font-bold text-teal-800 hover:text-teal-950">Lihat detail →</a>
+                        <div class="flex items-center gap-3">
+                            <a href="{{ route('kader.pemeriksaan.edit', $item) }}" class="rounded-lg bg-teal-50 border border-teal-200 px-3 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100 transition-colors">
+                                Ubah pemeriksaan
+                            </a>
+                            <a href="{{ route('kader.pemeriksaan.show', $item) }}" class="text-sm font-bold text-teal-800 hover:text-teal-950">Lihat detail →</a>
+                        </div>
                     @endif
                 </div>
 

@@ -29,7 +29,7 @@ Route::prefix('peserta')
         Route::put('keluarga/{keluarga}', [KeluargaController::class, 'update'])->name('keluarga.update');
 
         // Rekam Medis (KMS Digital) & Data Kesehatan
-        Route::resource('data', PesertaController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('data', PesertaController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
 
         // Materi & Edukasi Kesehatan
         Route::get('edukasi', [EdukasiController::class, 'index'])->name('edukasi.index');

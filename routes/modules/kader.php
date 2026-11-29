@@ -27,15 +27,17 @@ Route::prefix('kader')
         Route::get('peserta', [PesertaController::class, 'index'])->name('peserta.index');
         Route::get('peserta/create', [PesertaController::class, 'create'])->name('peserta.create');
         Route::get('peserta/{data}', [PesertaController::class, 'show'])->name('peserta.show');
+        Route::get('peserta/{data}/edit', [PesertaController::class, 'edit'])->name('peserta.edit');
+        Route::put('peserta/{data}', [PesertaController::class, 'update'])->name('peserta.update');
         Route::post('peserta', [PesertaController::class, 'store'])->name('peserta.store');
+        Route::patch('peserta/{peserta}/toggle-status', [PesertaController::class, 'toggleStatus'])->name('peserta.toggle-status');
 
         // Monitoring Perkembangan & Evaluasi
         Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
         Route::get('monitoring/{kategori}', [MonitoringController::class, 'show'])->name('monitoring.show');
 
         // Pemeriksaan Rutin (Balita, Ibu Hamil, Lansia)
-        Route::resource('pemeriksaan', PemeriksaanController::class)
-            ->only(['index', 'create', 'store', 'show', 'destroy']);
+        Route::resource('pemeriksaan', PemeriksaanController::class);
 
         // Jadwal Posyandu ditetapkan Puskesmas; Kader menjalankan pertemuan dan absensi.
         Route::get('jadwal', [JadwalKegiatanController::class, 'index'])->name('jadwal.index');

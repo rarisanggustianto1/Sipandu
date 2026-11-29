@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'jenis_kelamin',
     'tanggal_lahir',
     'kategori',
+    'status_aktif',
+    'alasan_nonaktif',
 ])]
 class Peserta extends Model
 {
@@ -37,6 +39,7 @@ class Peserta extends Model
     {
         return [
             'tanggal_lahir' => 'date',
+            'status_aktif' => 'boolean',
         ];
     }
 
@@ -55,6 +58,16 @@ class Peserta extends Model
     public function scopeForKeluarga(Builder $query, ?int $keluargaId): Builder
     {
         return $query->where('keluarga_id', $keluargaId);
+    }
+
+    public function scopeAktif(Builder $query): Builder
+    {
+        return $query->where('status_aktif', true);
+    }
+
+    public function scopeNonaktif(Builder $query): Builder
+    {
+        return $query->where('status_aktif', false);
     }
 
     public function pemeriksaan(): HasMany

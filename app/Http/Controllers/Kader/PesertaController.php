@@ -28,6 +28,12 @@ class PesertaController extends Controller
             $query->where('kategori', $kategori);
         }
 
+        if ($request->input('status') === 'aktif') {
+            $query->where('status_aktif', true);
+        } elseif ($request->input('status') === 'nonaktif') {
+            $query->where('status_aktif', false);
+        }
+
         $peserta = $query->latest()->paginate(15)->withQueryString();
 
         return view('kader.peserta.index', compact('peserta'));
@@ -131,5 +137,73 @@ class PesertaController extends Controller
         return redirect()
             ->route('kader.peserta.index')
             ->with('success', 'Data anggota dan akun keluarga berhasil disimpan.');
+    }
+
+    public function edit(Request $request, Peserta $data): View
+    {
+        abort_unless($data->keluarga()->where('posyandu_id', $request->user()->posyandu_id)->exists(), 404);
+
+        $keluargaList = Keluarga::query()
+            ->where('posyandu_id', $request->user()->posyandu_id)
+            ->orderBy('nama_kepala_keluarga')
+            ->get();
+
+        return view('kader.peserta.edit', [
+            'peserta' => $data,
+            'keluargaList' => $keluargaList,
+        ]);
+    }
+
+    public function update(Request $request, Peserta $data): RedirectResponse
+    {
+        abort_unless($data->keluarga()->where('posyandu_id', $request->user()->posyandu_id)->exists(), 404);
+
+        $validated = $request->validate([
+            'nik' => ['required', 'string', 'size:16', \Illuminate\Validation\Rule::unique('peserta', 'nik')->ignore($data->id)],
+            'nama' => ['required', 'string', 'max:255'],
+            'jenis_kelamin' => ['required', 'in:L,P'],
+            'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
+            'kategori' => ['required', 'in:balita,ibu_hamil,lansia'],
+            'status_aktif' => ['nullable', 'boolean'],
+            'alasan_nonaktif' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $statusAktif = $request->has('status_aktif') ? (bool) $request->input('status_aktif') : $data->status_aktif;
+        $alasanNonaktif = ! $statusAktif ? ($validated['alasan_nonaktif'] ?? 'Dinonaktifkan oleh kader') : null;
+
+        $data->update([
+            'nik' => $validated['nik'],
+            'nama' => $validated['nama'],
+            'jenis_kelamin' => $validated['jenis_kelamin'],
+            'tanggal_lahir' => $validated['tanggal_lahir'],
+            'kategori' => $validated['kategori'],
+            'status_aktif' => $statusAktif,
+            'alasan_nonaktif' => $alasanNonaktif,
+        ]);
+
+        return redirect()
+            ->route('kader.peserta.show', $data)
+            ->with('success', 'Identitas peserta berhasil diperbarui.');
+    }
+
+    public function toggleStatus(Request $request, Peserta $peserta): RedirectResponse
+    {
+        abort_unless($peserta->keluarga()->where('posyandu_id', $request->user()->posyandu_id)->exists(), 404);
+
+        $validated = $request->validate([
+            'status_aktif' => ['required', 'boolean'],
+            'alasan_nonaktif' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $peserta->update([
+            'status_aktif' => $validated['status_aktif'],
+            'alasan_nonaktif' => $validated['status_aktif'] ? null : ($validated['alasan_nonaktif'] ?? 'Lulus peninjauan / usia bertambah'),
+        ]);
+
+        $statusText = $validated['status_aktif']
+            ? 'diaktifkan kembali. Anda sekarang dapat mencatat pemeriksaan untuk peserta ini.'
+            : 'dinonaktifkan dari peninjauan aktif.';
+
+        return back()->with('success', "Status peserta {$peserta->nama} berhasil {$statusText}");
     }
 }

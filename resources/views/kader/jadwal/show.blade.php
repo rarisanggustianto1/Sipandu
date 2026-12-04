@@ -36,7 +36,7 @@
                 <p class="mt-1 text-sm text-teal-800">
                     Mulai pertemuan untuk membuka absensi petugas, absensi peserta, dan pencatatan pemeriksaan.
                     @unless ($jadwal->tanggal_kegiatan?->isToday())
-                        <span class="block mt-1 text-xs font-semibold text-amber-800">Catatan: Jadwal ini ditetapkan untuk {{ $jadwal->tanggal_kegiatan?->translatedFormat('l, d F Y') }}.</span>
+                        <span class="mt-1 block text-xs font-semibold text-amber-800">Catatan: Jadwal ini ditetapkan untuk {{ $jadwal->tanggal_kegiatan?->translatedFormat('l, d F Y') }}.</span>
                     @endunless
                 </p>
                 <button class="mt-4 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-800">Mulai Pertemuan</button>
@@ -64,16 +64,6 @@
                         <span class="mt-4 inline-flex w-fit rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Mulai mencatat</span>
                     </a>
                 </div>
-                <form method="POST" action="{{ route('kader.jadwal.finish', $jadwal) }}" class="rounded-xl border border-slate-200 bg-white p-4" onsubmit="return confirm('Selesaikan pertemuan dan tutup pencatatan?')">
-                    @csrf
-                    <div class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-                        <div>
-                            <label for="catatan_laporan" class="mb-1 block text-sm font-semibold text-slate-700">Catatan untuk laporan Puskesmas (opsional)</label>
-                            <textarea id="catatan_laporan" name="catatan_laporan" rows="2" maxlength="10000" class="w-full rounded-xl border-slate-300 text-sm" placeholder="Ringkasan pelaksanaan, kendala, atau kebutuhan tindak lanjut">{{ old('catatan_laporan', $jadwal->catatan_laporan) }}</textarea>
-                        </div>
-                        <button class="rounded-xl bg-slate-800 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-900">Selesaikan Pertemuan</button>
-                    </div>
-                </form>
             </section>
 
             <form method="POST" action="{{ route('kader.jadwal.attendance', $jadwal) }}" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -156,5 +146,25 @@
                 </div>
             </div>
         </section>
+
+        @if ($pertemuanAktif)
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="mb-4 border-b border-slate-100 pb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Langkah Terakhir</span>
+                    <h2 class="mt-0.5 font-bold text-slate-800">Finalisasi & Selesaikan Pertemuan</h2>
+                    <p class="mt-1 text-sm text-slate-500">Pastikan absensi peserta dan seluruh pencatatan pemeriksaan di atas sudah disimpan sebelum menutup pertemuan.</p>
+                </div>
+                <form method="POST" action="{{ route('kader.jadwal.finish', $jadwal) }}" onsubmit="return confirm('Selesaikan pertemuan dan tutup pencatatan?')">
+                    @csrf
+                    <div class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+                        <div>
+                            <label for="catatan_laporan" class="mb-1 block text-sm font-semibold text-slate-700">Catatan untuk laporan Puskesmas (opsional)</label>
+                            <textarea id="catatan_laporan" name="catatan_laporan" rows="2" maxlength="10000" class="w-full rounded-xl border-slate-300 text-sm focus:border-teal-600 focus:ring-teal-600" placeholder="Ringkasan pelaksanaan, kendala, atau kebutuhan tindak lanjut">{{ old('catatan_laporan', $jadwal->catatan_laporan) }}</textarea>
+                        </div>
+                        <button class="rounded-xl bg-slate-800 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-900">Selesaikan Pertemuan</button>
+                    </div>
+                </form>
+            </section>
+        @endif
     </div>
 </x-app-layout>

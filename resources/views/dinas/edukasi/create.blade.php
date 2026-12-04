@@ -4,29 +4,6 @@
 
 @section('content')
 <style>
-    /* Hilangkan celah atas bawaan <main> agar navbar mentok paling atas seperti halaman lainnya */
-    @media (min-width: 1024px) {
-        main:has(.dinas-sticky-header) {
-            padding-top: 0 !important;
-        }
-    }
-
-    /* Navbar statis mentok di paling atas & tetap diam saat di-scroll */
-    .dinas-sticky-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1rem 1.5rem -1rem;
-        background-color: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid #e2e8f0;
-    }
-    @media (min-width: 1024px) {
-        .dinas-sticky-header {
-            margin: 0 -2rem 1.75rem -2rem;
-        }
-    }
-
     /* Kembalikan tombol Choose File default bawaan browser */
     input[type="file"]::file-selector-button {
         all: revert;
@@ -56,8 +33,7 @@
 </style>
 
 <div class="pb-10">
-    {{-- NAVBAR STATIS --}}
-    <header class="dinas-sticky-header py-5 pl-16 pr-6 lg:px-8">
+    <header class="mb-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900">Tambah Edukasi</h1>

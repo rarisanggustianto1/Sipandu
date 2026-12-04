@@ -3,33 +3,10 @@
 @section('title', '— Detail Laporan Bulanan')
 
 @section('content')
-<style>
-    @media (min-width: 1024px) {
-        main:has(.dinas-sticky-header) {
-            padding-top: 0 !important;
-        }
-    }
-    .dinas-sticky-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1rem 1.5rem -1rem;
-        background-color: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid #e2e8f0;
-    }
-    @media (min-width: 1024px) {
-        .dinas-sticky-header {
-            margin: 0 -2rem 1.75rem -2rem;
-        }
-    }
-</style>
-
 @php($summary = $report->data['ringkasan'] ?? [])
 
 <div class="pb-12">
-    {{-- HEADER NAVIGASI STATIS --}}
-    <header class="dinas-sticky-header py-5 pl-16 pr-6 lg:px-8">
+    <header class="mb-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <a href="{{ route('dinas.laporan.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors">

@@ -146,4 +146,23 @@ class AllRolesAccessTest extends TestCase
                 ->assertDontSee('👨‍👩‍👧');
         }
     }
+
+    public function test_role_header_shows_the_current_menu_for_each_role(): void
+    {
+        $pages = [
+            ['dinas@gmail.com', 'dinas.puskesmas.index', 'Puskesmas'],
+            ['puskesmas@gmail.com', 'puskesmas.imunisasi.index', 'Kelola Imunisasi'],
+            ['kader@gmail.com', 'kader.jadwal.index', 'Jadwal'],
+            ['peserta@gmail.com', 'peserta.jadwal.index', 'Jadwal Posyandu'],
+        ];
+
+        foreach ($pages as [$email, $routeName, $menuTitle]) {
+            $user = User::where('email', $email)->firstOrFail();
+
+            $this->actingAs($user)
+                ->get(route($routeName))
+                ->assertOk()
+                ->assertSee('aria-label="'.$menuTitle.'"', false);
+        }
+    }
 }

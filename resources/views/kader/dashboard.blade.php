@@ -1,16 +1,6 @@
 <x-app-layout>
     <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <section class="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-teal-900 to-emerald-700 p-6 text-white sm:flex-row sm:items-center">
-            <div>
-                <p class="text-sm text-teal-100">{{ $namaPosyandu }}</p>
-                <h1 class="mt-1 text-2xl font-black">Halo, {{ auth()->user()->name }}</h1>
-                <p class="mt-2 text-sm text-teal-50">Data di halaman ini hanya mencakup Posyandu Anda.</p>
-            </div>
-            <div class="flex gap-2">
-                <a href="{{ route('kader.peserta.create') }}" class="rounded-xl bg-white px-4 py-3 text-sm font-bold text-teal-900">Tambah peserta</a>
-                <a href="{{ route('kader.pemeriksaan.index') }}" class="rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-white">Catat pemeriksaan</a>
-            </div>
-        </section>
+        @include('layouts.partials.role-header', ['showActions' => true])
 
         <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Total peserta</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $totalPeserta }}</p></div>

@@ -36,6 +36,11 @@
                         <x-puskesmas.icon name="menu" class="h-5 w-5" />
                     </button>
                     @include('layouts.partials.flash')
+                    @if (! request()->routeIs('dinas.dashboard', 'puskesmas.dashboard', 'kader.dashboard', 'peserta.dashboard'))
+                        <div class="mb-6">
+                            @include('layouts.partials.role-header')
+                        </div>
+                    @endif
                     @isset($header)
                         <div class="mb-6 border-b border-gray-200 pb-4">
                             {{ $header }}

@@ -4,46 +4,6 @@
 
 @section('content')
 <style>
-    /* Hilangkan celah atas bawaan <main> agar navbar mentok paling atas tanpa menarik konten bawah */
-    @media (min-width: 1024px) {
-        main:has(.dinas-sticky-header) {
-            padding-top: 0 !important;
-        }
-    }
-
-    /* Navbar statis mentok di paling atas & diam saat di-scroll */
-    .dinas-sticky-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        margin: 0 -1rem 1.75rem -1rem;
-        background-color: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid #e2e8f0;
-    }
-    @media (min-width: 1024px) {
-        .dinas-sticky-header {
-            margin: 0 -2rem 2rem -2rem;
-        }
-    }
-
-    /* Grid 4 kolom sejajar untuk kartu statistik */
-    .dinas-kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-        gap: 1.25rem;
-    }
-    @media (min-width: 640px) {
-        .dinas-kpi-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-    @media (min-width: 1200px) {
-        .dinas-kpi-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-    }
-
     /* Grid 2 kolom untuk Menu Pengelolaan */
     .dinas-menu-grid {
         display: grid;
@@ -57,22 +17,23 @@
     }
 </style>
 
-<div class="pb-8">
-    {{-- HEADER STATIS (MENTOK ATAS & TETAP DI TEMPAT SAAT SCROLL) --}}
-    <header class="dinas-sticky-header py-5 pl-16 pr-6 lg:px-8">
+<div class="space-y-8 pb-8">
+    <header class="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-teal-900 to-emerald-700 p-6 text-white sm:flex-row sm:items-center">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Dashboard Dinas Kesehatan</h1>
-                <p class="mt-1 text-sm text-slate-500">Ringkasan data pemantauan Posyandu</p>
+                <p class="text-sm text-teal-100">{{ auth()->user()->dinasKesehatan?->nama_dinas ?? 'Dinas Kesehatan' }}</p>
+                <h1 class="mt-1 text-2xl font-black">Dashboard</h1>
+                <p class="mt-2 text-sm text-teal-50">Halo, {{ auth()->user()->name }}. Ringkasan pemantauan Puskesmas dan Posyandu.</p>
+                @if (auth()->user()->dinasKesehatan?->alamat)
+                    <p class="mt-1 text-sm text-teal-100">{{ auth()->user()->dinasKesehatan->alamat }}</p>
+                @endif
             </div>
-
-            {{-- Badge Status di Kanan Header --}}
             <div class="flex flex-wrap items-center gap-2.5">
-                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">
                     Sinkronisasi Real-Time
                 </span>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">
-                    <svg class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white">
+                    <svg class="h-3.5 w-3.5 text-teal-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                     {{ now()->translatedFormat('d M Y') }}
@@ -81,29 +42,28 @@
         </div>
     </header>
 
-    {{-- KONTEN UTAMA --}}
     <div class="space-y-8">
         {{-- 1. KARTU STATISTIK (4 KOLOM SEJAJAR — DESAIN BERSIH SEPERTI AWAL) --}}
         <section aria-label="Ringkasan Statistik">
-            <div class="dinas-kpi-grid">
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                    <p class="text-base font-bold text-slate-900">Total Puskesmas</p>
-                    <p class="mt-4 text-3xl font-bold tracking-tight text-teal-700">{{ $totalPuskesmas ?? 0 }}</p>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-2xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-slate-500">Total Puskesmas</p>
+                    <p class="mt-2 text-3xl font-black text-slate-800">{{ $totalPuskesmas ?? 0 }}</p>
                 </div>
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                    <p class="text-base font-bold text-slate-900">Total Posyandu</p>
-                    <p class="mt-4 text-3xl font-bold tracking-tight text-teal-700">{{ $totalPosyandu ?? 0 }}</p>
+                <div class="rounded-2xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-slate-500">Total Posyandu</p>
+                    <p class="mt-2 text-3xl font-black text-slate-800">{{ $totalPosyandu ?? 0 }}</p>
                 </div>
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                    <p class="text-base font-bold text-slate-900">Total Keluarga</p>
-                    <p class="mt-4 text-3xl font-bold tracking-tight text-teal-700">{{ $totalKeluarga ?? 0 }}</p>
+                <div class="rounded-2xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-slate-500">Total Keluarga</p>
+                    <p class="mt-2 text-3xl font-black text-slate-800">{{ $totalKeluarga ?? 0 }}</p>
                 </div>
 
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                    <p class="text-base font-bold text-slate-900">Total Peserta</p>
-                    <p class="mt-4 text-3xl font-bold tracking-tight text-teal-700">{{ $totalPeserta ?? 0 }}</p>
+                <div class="rounded-2xl bg-white p-5 shadow-sm">
+                    <p class="text-sm text-slate-500">Total Peserta</p>
+                    <p class="mt-2 text-3xl font-black text-slate-800">{{ $totalPeserta ?? 0 }}</p>
                 </div>
             </div>
         </section>

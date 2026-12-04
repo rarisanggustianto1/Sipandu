@@ -1,17 +1,17 @@
 <x-app-layout>
     <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-gradient-to-r from-teal-900 to-teal-700 p-6 text-white">
-            <p class="text-sm text-teal-100">Beranda keluarga · {{ $keluarga->posyandu->nama_posyandu }}</p>
-            <h1 class="mt-2 text-2xl font-black">Halo, {{ $keluarga->nama_kepala_keluarga }}</h1>
-            <p class="mt-2 text-sm text-teal-50">Pantau pemeriksaan terbaru setiap anggota keluarga di sini.</p>
+            <p class="text-sm text-teal-100">{{ $keluarga->posyandu->nama_posyandu }}</p>
+            <h1 class="mt-2 text-2xl font-black">Dashboard</h1>
+            <p class="mt-2 text-sm text-teal-50">Halo, {{ $keluarga->nama_kepala_keluarga }}. Pantau pemeriksaan terbaru setiap anggota keluarga di sini.</p>
             <a href="{{ route('peserta.data.create') }}" class="mt-5 inline-block rounded-xl bg-white px-4 py-2 text-sm font-bold text-teal-900">Tambah anggota keluarga</a>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Anggota keluarga</p><p class="mt-2 text-3xl font-black">{{ $totalPeserta }}</p></div>
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Bayi / balita</p><p class="mt-2 text-3xl font-black">{{ $totalBalita }}</p></div>
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Ibu hamil</p><p class="mt-2 text-3xl font-black">{{ $totalIbuHamil }}</p></div>
-            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Lansia</p><p class="mt-2 text-3xl font-black">{{ $totalLansia }}</p></div>
+            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Anggota keluarga</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $totalPeserta }}</p></div>
+            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Bayi / balita</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $totalBalita }}</p></div>
+            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Ibu hamil</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $totalIbuHamil }}</p></div>
+            <div class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Lansia</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $totalLansia }}</p></div>
         </div>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-5">

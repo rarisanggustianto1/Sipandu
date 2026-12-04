@@ -5,38 +5,41 @@
 @section('content')
 <div class="space-y-6">
 
-    {{-- Judul --}}
-    <div class="flex flex-wrap items-center justify-between gap-3">
+    <section class="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-teal-900 to-emerald-700 p-6 text-white sm:flex-row sm:items-center">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Dashboard Puskesmas</h1>
-            <p class="text-sm text-slate-500">Ringkasan data {{ auth()->user()->name }} pada {{ now()->translatedFormat('d F Y') }}</p>
+            <p class="text-sm text-teal-100">{{ auth()->user()->puskesmas?->nama_puskesmas ?? 'Puskesmas' }}</p>
+            <h1 class="mt-1 text-2xl font-black">Dashboard</h1>
+            <p class="mt-2 text-sm text-teal-50">Halo, {{ auth()->user()->name }}. Ringkasan layanan Puskesmas pada {{ now()->translatedFormat('d F Y') }}.</p>
+            @if (auth()->user()->puskesmas?->alamat)
+                <p class="mt-1 text-sm text-teal-100">{{ auth()->user()->puskesmas->alamat }}</p>
+            @endif
         </div>
         <a href="{{ route('puskesmas.kader.create') }}"
-           class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800">
+           class="rounded-xl bg-white px-4 py-3 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-50">
             + Daftarkan Kader
         </a>
-    </div>
+    </section>
 
     {{-- Statistik --}}
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-        <div class="rounded-2xl border border-slate-200 border-l-4 border-l-teal-500 bg-white p-5 shadow-sm">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Keluarga Terdaftar</p>
-            <p class="mt-2 text-3xl font-bold text-slate-800">{{ number_format($keluargaCount, 0, ',', '.') }}</p>
+        <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Keluarga Terdaftar</p>
+            <p class="mt-2 text-3xl font-black text-slate-800">{{ number_format($keluargaCount, 0, ',', '.') }}</p>
             <a href="{{ route('puskesmas.posyandu.index') }}" class="mt-3 inline-block text-xs font-medium text-teal-600 hover:underline">
                 Lihat Posyandu &rarr;
             </a>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 border-l-4 border-l-emerald-500 bg-white p-5 shadow-sm">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Pemeriksaan Bulan Ini</p>
-            <p class="mt-2 text-3xl font-bold text-slate-800">{{ number_format($pemeriksaanBulanIni, 0, ',', '.') }}</p>
+        <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Pemeriksaan Bulan Ini</p>
+            <p class="mt-2 text-3xl font-black text-slate-800">{{ number_format($pemeriksaanBulanIni, 0, ',', '.') }}</p>
             <p class="mt-3 text-xs text-slate-500">{{ now()->translatedFormat('F Y') }}</p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 border-l-4 border-l-teal-500 bg-white p-5 shadow-sm">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Laporan Bulan Ini</p>
-            <p class="mt-2 text-xl font-bold text-slate-800">
+        <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Laporan Bulan Ini</p>
+            <p class="mt-2 text-2xl font-black text-slate-800">
                 {{ $laporanBulanIni === 'dikirim' ? 'Terkirim ke Dinas' : ($laporanBulanIni === 'draft' ? 'Draf' : 'Belum dibuat') }}
             </p>
             <a href="{{ route('puskesmas.laporan-bulanan.index') }}" class="mt-3 inline-block text-xs font-medium text-teal-700 hover:underline">
@@ -44,9 +47,9 @@
             </a>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 border-l-4 border-l-teal-500 bg-white p-5 shadow-sm">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Kegiatan Terjadwal</p>
-            <p class="mt-2 text-3xl font-bold text-slate-800">{{ $kegiatanTerjadwal->count() }}</p>
+        <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Kegiatan Terjadwal</p>
+            <p class="mt-2 text-3xl font-black text-slate-800">{{ $kegiatanTerjadwal->count() }}</p>
             <p class="mt-3 text-xs text-slate-500">Kegiatan mendatang</p>
         </div>
     </div>

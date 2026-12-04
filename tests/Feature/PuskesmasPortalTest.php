@@ -102,7 +102,7 @@ class PuskesmasPortalTest extends TestCase
                 'posyandu_id' => $otherPosyandu->id,
                 'nama_kegiatan' => 'Kegiatan di luar wilayah',
                 'jenis_kegiatan' => 'Posyandu',
-                'tanggal_kegiatan' => '2026-12-01',
+                'tanggal_kegiatan' => '2030-12-01',
                 'status' => 'terjadwal',
             ])
             ->assertNotFound();
@@ -135,7 +135,7 @@ class PuskesmasPortalTest extends TestCase
                 'posyandu_id' => $posyanduId,
                 'nama_kegiatan' => 'Kelas Gizi Balita',
                 'jenis_kegiatan' => 'Penyuluhan',
-                'tanggal_kegiatan' => '2026-12-01',
+                'tanggal_kegiatan' => '2030-12-01',
                 'waktu_mulai' => '09:00',
                 'lokasi' => 'Posyandu Demo',
                 'status' => 'terjadwal',
@@ -151,7 +151,7 @@ class PuskesmasPortalTest extends TestCase
             ->post(route('puskesmas.imunisasi.store'), [
                 'peserta_id' => $participant->id,
                 'jenis_imunisasi' => 'DPT',
-                'tanggal_jadwal' => '2026-12-02',
+                'tanggal_jadwal' => '2030-12-02',
                 'status' => 'terjadwal',
             ])
             ->assertRedirect(route('puskesmas.imunisasi.index'));
@@ -162,6 +162,16 @@ class PuskesmasPortalTest extends TestCase
             'status' => 'terjadwal',
         ]);
 
+        $this->actingAs($puskesmas)
+            ->get(route('puskesmas.imunisasi.index'))
+            ->assertOk()
+            ->assertSee($participant->nama)
+            ->assertSee('DPT');
+
+        $this->actingAs($puskesmas)
+            ->get(route('puskesmas.imunisasi.create'))
+            ->assertOk()
+            ->assertSee($participant->nama);
     }
 
     public function test_puskesmas_schedule_drives_kader_attendance_examination_and_meeting_report(): void

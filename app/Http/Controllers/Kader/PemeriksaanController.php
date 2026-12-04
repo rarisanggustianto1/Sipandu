@@ -75,9 +75,9 @@ class PemeriksaanController extends Controller
                 ->findOrFail($request->integer('kegiatan_id'));
 
             abort_unless(
-                $kegiatan->tanggal_kegiatan?->isToday() && $kegiatan->status === 'berlangsung',
+                in_array($kegiatan->status, ['terjadwal', 'berlangsung'], true),
                 403,
-                'Pemeriksaan hanya dapat dicatat pada pertemuan Posyandu yang sedang berlangsung.',
+                'Pemeriksaan tidak dapat dicatat pada pertemuan Posyandu yang sudah selesai.',
             );
         }
 
@@ -180,6 +180,14 @@ class PemeriksaanController extends Controller
             $kegiatan = JadwalKegiatan::query()
                 ->forPosyandu($request->user()->posyandu_id)
                 ->whereDate('tanggal_kegiatan', $validated['tanggal_pemeriksaan'])
+                ->latest('id')
+                ->first();
+        }
+
+        if ($kegiatan === null) {
+            $kegiatan = JadwalKegiatan::query()
+                ->forPosyandu($request->user()->posyandu_id)
+                ->where('status', 'berlangsung')
                 ->latest('id')
                 ->first();
         }

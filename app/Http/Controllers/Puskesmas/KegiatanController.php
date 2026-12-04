@@ -64,7 +64,7 @@ class KegiatanController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $this->validatedData($request);
+        $validated = $this->validatedData($request, isCreating: true);
         $this->posyanduQuery($request)->findOrFail($validated['posyandu_id']);
 
         $existing = JadwalKegiatan::query()
@@ -106,17 +106,23 @@ class KegiatanController extends Controller
         return redirect()->route('puskesmas.kegiatan.index')->with('success', 'Kegiatan Posyandu berhasil dihapus.');
     }
 
-    private function validatedData(Request $request): array
+    private function validatedData(Request $request, bool $isCreating = false): array
     {
+        $dateRules = $isCreating
+            ? ['required', 'date', 'after_or_equal:today']
+            : ['required', 'date'];
+
         return $request->validate([
             'posyandu_id' => ['required', 'integer', 'exists:posyandu,id'],
             'nama_kegiatan' => ['required', 'string', 'max:255'],
             'jenis_kegiatan' => ['required', 'string', 'max:100'],
             'deskripsi' => ['nullable', 'string'],
-            'tanggal_kegiatan' => ['required', 'date'],
+            'tanggal_kegiatan' => $dateRules,
             'waktu_mulai' => ['nullable', 'date_format:H:i'],
             'lokasi' => ['nullable', 'string', 'max:255'],
             'status' => ['required', 'in:terjadwal,berlangsung,selesai,dibatalkan'],
+        ], [
+            'tanggal_kegiatan.after_or_equal' => 'Tanggal kegiatan baru minimal hari ini.',
         ]);
     }
 

@@ -32,7 +32,7 @@
         </label>
         <div class="grid gap-4 sm:grid-cols-2">
             <label class="block text-sm font-semibold text-gray-700">Tanggal
-                <input type="date" name="tanggal_kegiatan" required value="{{ old('tanggal_kegiatan', isset($kegiatan) ? $kegiatan->tanggal_kegiatan?->format('Y-m-d') : '') }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                <input type="date" name="tanggal_kegiatan" @if (!isset($kegiatan)) min="{{ now()->toDateString() }}" @endif required value="{{ old('tanggal_kegiatan', isset($kegiatan) ? $kegiatan->tanggal_kegiatan?->format('Y-m-d') : '') }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
             </label>
             <label class="block text-sm font-semibold text-gray-700">Waktu
                 <input type="time" name="waktu_mulai" value="{{ old('waktu_mulai', isset($kegiatan) ? substr((string) $kegiatan->waktu_mulai, 0, 5) : '') }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">

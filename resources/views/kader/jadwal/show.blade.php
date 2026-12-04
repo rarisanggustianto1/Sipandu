@@ -27,11 +27,18 @@
             <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-sm text-slate-500">Petugas hadir</p><p class="mt-2 text-3xl font-black text-slate-800">{{ $jadwal->petugas_hadir_count }}</p></div>
         </section>
 
-        @if ($jadwal->status === 'terjadwal' && $jadwal->tanggal_kegiatan?->isToday())
+        @if ($jadwal->status === 'terjadwal')
             <form method="POST" action="{{ route('kader.jadwal.start', $jadwal) }}" class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
                 @csrf
-                <h2 class="font-bold text-teal-950">Pertemuan hari ini siap dimulai</h2>
-                <p class="mt-1 text-sm text-teal-800">Mulai pertemuan untuk membuka absensi petugas, absensi peserta, dan pencatatan pemeriksaan.</p>
+                <h2 class="font-bold text-teal-950">
+                    {{ $jadwal->tanggal_kegiatan?->isToday() ? 'Pertemuan hari ini siap dimulai' : 'Pertemuan terjadwal siap dimulai' }}
+                </h2>
+                <p class="mt-1 text-sm text-teal-800">
+                    Mulai pertemuan untuk membuka absensi petugas, absensi peserta, dan pencatatan pemeriksaan.
+                    @unless ($jadwal->tanggal_kegiatan?->isToday())
+                        <span class="block mt-1 text-xs font-semibold text-amber-800">Catatan: Jadwal ini ditetapkan untuk {{ $jadwal->tanggal_kegiatan?->translatedFormat('l, d F Y') }}.</span>
+                    @endunless
+                </p>
                 <button class="mt-4 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-800">Mulai Pertemuan</button>
             </form>
         @elseif ($pertemuanAktif)

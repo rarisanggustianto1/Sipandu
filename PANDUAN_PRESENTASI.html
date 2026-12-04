@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pegangan Sidang & Presentasi Teknis - SIPANDU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e2e8f0;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .paper-sheet {
+      background: #ffffff;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      border-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      .paper-sheet {
+        margin: 0;
+        padding: 1.5rem 1.25rem;
+        border-radius: 0;
+      }
+    }
+    h2.section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f766e;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 0.4rem;
+      margin-top: 2.25rem;
+      margin-bottom: 1rem;
+    }
+    h3.sub-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+    }
+    table.doc-table th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+    }
+    table.doc-table td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    table.doc-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .inline-code {
+      background-color: #f1f5f9;
+      color: #0f766e;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .paper-sheet {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Toolbar (Tidak Ikut Tercetak) -->
+  <div class="no-print sticky top-0 z-50 bg-slate-900 text-white px-4 py-2.5 shadow-md flex items-center justify-between">
+    <div class="max-w-4xl mx-auto w-full flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs sm:text-sm font-semibold text-teal-300">
+        Pegangan Sidang & Presentasi Teknis SIPANDU
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-1.5 rounded transition cursor-pointer">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KERTAS DOKUMEN -->
+  <div class="paper-sheet">
+
+    <!-- HEADER DOKUMEN -->
+    <div class="border-b-2 border-slate-900 pb-5 mb-6">
+      <p class="text-xs font-bold uppercase tracking-widest text-teal-700 mb-1">
+        Pegangan Sidang & Presentasi Teknis
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+        PANDUAN LENGKAP PRESENTASI & BEDAH SISTEM SIPANDU
+      </h1>
+      <p class="text-sm sm:text-base font-medium text-slate-600 mt-1">
+        Sistem Informasi Posyandu Terpadu Berbasis Multi-Role (Dinas Kesehatan, Puskesmas, Kader Posyandu, dan Keluarga)
+      </p>
+      <div class="mt-4 bg-slate-50 border-l-4 border-teal-700 p-3.5 text-xs sm:text-sm text-slate-700">
+        <span class="font-bold text-slate-900">Tujuan Dokumen:</span> Pegangan komprehensif menghadapi presentasi dan tanya jawab teknis dengan penguji. Mencakup arsitektur sistem, struktur folder, alur logika (<em>code flow tracing</em>), pembedahan method &amp; middleware, relasi database, cara membaca kode dan padanan query SQL di depan penguji, hingga simulasi tanya jawab.
+      </div>
+    </div>
+
+    <!-- BAGIAN 1 -->
+    <section>
+      <h2 class="section-title">1. Ringkasan Eksekutif & Identitas Proyek</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">Nama Aplikasi:</span> SIPANDU (Sistem Informasi Posyandu Terpadu)</li>
+        <li><span class="font-bold text-slate-900">Framework Backend:</span> Laravel (PHP 8.3+) dengan arsitektur modern (konfigurasi terpusat pada <code class="inline-code">bootstrap/app.php</code>).</li>
+        <li><span class="font-bold text-slate-900">Database:</span> PostgreSQL (<code class="inline-code">sipandu_db</code>) dengan pola normalisasi relasional.</li>
+        <li><span class="font-bold text-slate-900">Frontend &amp; Interaktivitas:</span> Laravel Blade, Tailwind CSS, Alpine.js, dan visualisasi grafik pertumbuhan dinamis.</li>
+        <li><span class="font-bold text-slate-900">Konfigurasi Regional:</span> Timezone <code class="inline-code">Asia/Jakarta</code> (WIB) &amp; Locale Bahasa Indonesia (<code class="inline-code">id</code>).</li>
+      </ul>
+
+      <h3 class="sub-title">Hirarki 4 Aktor / Role dalam Sistem</h3>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+        <li>
+          <span class="font-bold text-slate-900">Dinas Kesehatan:</span> Pemantau wilayah tingkat kota/kabupaten, pengelola data Puskesmas, penyedia materi edukasi kesehatan, dan penerima laporan rekapitulasi bulanan.
+        </li>
+        <li>
+          <span class="font-bold text-slate-900">Puskesmas:</span> Pembina teknis Posyandu di tingkat kecamatan/kelurahan, pembuat jadwal kegiatan Posyandu, pengelola akun Kader, dan pengirim laporan bulanan ke Dinas Kesehatan.
+        </li>
+        <li>
+          <span class="font-bold text-slate-900">Kader Posyandu:</span> Eksekutor lapangan, pencatat data keluarga dan peserta, pelaksana pemeriksaan antropometri (Balita, Ibu Hamil, Lansia), pencatat imunisasi, serta pemantau status peninjauan Posyandu.
+        </li>
+        <li>
+          <span class="font-bold text-slate-900">Keluarga / Peserta:</span> Masyarakat penerima layanan Posyandu yang mengakses Buku Kesehatan (KMS Digital), grafik tumbuh kembang, riwayat pemeriksaan keluarga, jadwal Posyandu, dan materi edukasi.
+        </li>
+      </ul>
+    </section>
+
+    <!-- BAGIAN 2 -->
+    <section>
+      <h2 class="section-title">2. Arsitektur Folder & File Proyek</h2>
+      <p class="text-sm text-slate-700 mb-3">
+        Proyek SIPANDU menerapkan arsitektur MVC (<em>Model-View-Controller</em>) yang dipecah secara modular berdasarkan peran (<em>role</em>) agar kode rapi, aman, dan mudah dirawat:
+      </p>
+      <pre class="bg-slate-900 text-slate-100 p-4 rounded-md text-xs overflow-x-auto leading-relaxed">Sipandu/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/                 # LoginController, AuthenticatedSessionController, Register, dsb.
+│   │   │   ├── Dinas/                # DinasDashboard, Puskesmas, Edukasi, LaporanBulanan
+│   │   │   ├── Puskesmas/            # Posyandu, Kader, Kegiatan, Imunisasi, LaporanBulanan, Peserta
+│   │   │   ├── Kader/                # Peserta, Pemeriksaan, JadwalKegiatan, Monitoring, Imunisasi
+│   │   │   └── Peserta/              # PesertaDashboard, Keluarga, Peserta, Edukasi, Jadwal
+│   │   ├── Middleware/
+│   │   │   ├── EnsureUserHasRole.php     # Gatekeeper hak akses role (RBAC)
+│   │   │   └── EnsureUserIsPuskesmas.php # Validasi akun tenaga kesehatan Puskesmas
+│   │   └── Requests/                 # Form Request Validation (LoginRequest, StoreKaderRequest, dsb.)
+│   └── Models/
+│       ├── User.php                  # Model autentikasi pengguna lintas role
+│       ├── Dinas/                    # DinasKesehatan, Edukasi
+│       ├── Puskesmas/                # Puskesmas, Posyandu, LaporanBulanan, Kegiatan, Pengaduan
+│       ├── Kader/                    # JadwalKegiatan, Pemeriksaan, PemeriksaanBalita/Bumil/Lansia, Imunisasi
+│       └── Peserta/                  # Keluarga, Peserta
+├── bootstrap/
+│   └── app.php                       # Pusat inisialisasi Laravel (Routing &amp; Alias Middleware)
+├── config/
+│   └── app.php                       # Pengaturan Timezone ('Asia/Jakarta') &amp; Locale ('id')
+├── database/
+│   └── migrations/                   # Skema tabel &amp; relasi Foreign Key PostgreSQL
+├── resources/
+│   └── views/
+│       ├── layouts/                  # Kerangka utama (app.blade.php, guest.blade.php, sidebar)
+│       ├── components/               # Komponen reusable (health-card, monitoring-chart, buttons)
+│       ├── auth/                     # Halaman login, register, lupa password
+│       └── dinas/, puskesmas/, kader/, peserta/ # Tampilan terpisah per role
+└── routes/
+    ├── web.php                       # Pintu masuk rute utama &amp; Multi-Role Redirection
+    └── modules/                      # auth.php, dinas.php, puskesmas.php, kader.php, peserta.php</pre>
+    </section>
+
+    <!-- BAGIAN 3 -->
+    <section class="page-break">
+      <h2 class="section-title">3. Panduan Lengkap Cara Membaca Kode, Simbol PHP, & Query SQL</h2>
+      <p class="text-sm text-slate-700 mb-3">
+        Sebelum membedah skenario eksekusi kode, pahami cara membaca notasi teknis, simbol PHP/Laravel, dan padanan SQL-nya agar Anda dapat menjelaskan kode secara percaya diri di hadapan penguji.
+      </p>
+
+      <h3 class="sub-title">A. Memahami Konsep Dasar HTTP & Arsitektur Booting Laravel</h3>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">GET /login vs POST /login:</span> Metode <code class="inline-code">GET</code> dipakai browser untuk meminta tampilan halaman (hanya membaca, seperti membuka form login). Metode <code class="inline-code">POST</code> dipakai untuk mengirimkan data input form (seperti email dan password) dari browser ke server agar diproses dan divalidasi.</li>
+        <li><span class="font-bold text-slate-900">Alur public/index.php &rarr; bootstrap/app.php:</span> <code class="inline-code">public/index.php</code> adalah satu-satunya gerbang depan (<em>Front Controller</em>) yang menerima request HTTP dari browser sambil menyembunyikan folder sensitif seperti <code class="inline-code">app/</code> dan file <code class="inline-code">.env</code>. File ini lalu memanggil <code class="inline-code">bootstrap/app.php</code> untuk memuat peta rute (<code class="inline-code">routes/web.php</code>) dan mendaftarkan alias middleware kustom (<code class="inline-code">'role'</code> dan <code class="inline-code">'puskesmas'</code>).</li>
+        <li><span class="font-bold text-slate-900">Notasi NamaController@namaMethod:</span> Simbol <code class="inline-code">@</code> dibaca "di dalam / menjalankan fungsi". Contoh: <code class="inline-code">LoginController@store</code> berarti membuka file controller tersebut dan menjalankan method <code class="inline-code">store()</code> di dalamnya.</li>
+      </ul>
+
+      <h3 class="sub-title">B. Cara Membaca Simbol Sintaks PHP & Laravel</h3>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 34%;">Potongan Kode / Simbol</th>
+            <th>Cara Membaca &amp; Menjelaskannya ke Penguji</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="inline-code">[LoginController::class, 'store']</code></td>
+            <td>"Panggil file <code class="inline-code">LoginController.php</code> dan jalankan fungsi <code class="inline-code">public function store()</code> di dalamnya."</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">$request->user()->posyandu_id</code></td>
+            <td>Tanda panah objek (<code class="inline-code">-></code>) dibaca berurutan dari kiri ke kanan: "Ambil data <code class="inline-code">$request</code> yang masuk &rarr; cek objek <code class="inline-code">user()</code> yang sedang login &rarr; ambil nilai kolom <code class="inline-code">posyandu_id</code> miliknya."</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">Peserta::forPosyandu($id)</code></td>
+            <td>Titik dua ganda (<code class="inline-code">::</code>) memanggil method statis atau <em>local query scope</em> langsung dari class Model <code class="inline-code">Peserta</code> tanpa perlu membuat instance baru.</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">fn ($q) => $q->where('no_kk', $noKk)</code></td>
+            <td><em>Arrow function</em> PHP untuk kondisi relasi: "Di mana (<code class="inline-code">fn</code>) pada tabel relasi tersebut, kolom <code class="inline-code">no_kk</code> bernilai sama dengan input <code class="inline-code">$noKk</code>."</td>
+          </tr>
+          <tr>
+            <td><code class="inline-code">match ($user->role) { ... }</code></td>
+            <td>Percabangan modern PHP 8 (pengganti <code class="inline-code">switch-case</code> yang lebih ringkas): "Cocokkan isi kolom role user; jika <code class="inline-code">'kader'</code>, langsung alihkan ke <code class="inline-code">kader.dashboard</code>."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">C. Rumus 4 Langkah (R-M-C-V) Menelusuri Kode di Editor saat Presentasi</h3>
+      <p class="text-sm text-slate-700 mb-2">Jika penguji meminta Anda membuka kode sumber secara langsung saat demo, ikuti urutan <strong>R-M-C-V</strong> berikut:</p>
+      <ol class="list-decimal pl-5 space-y-1 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">R &mdash; Route (<code class="inline-code">routes/modules/*.php</code>):</span> Mulai dengan membuka file rute modul terkait (misal <code class="inline-code">routes/modules/kader.php</code>). Tunjukkan URL-nya dan grup middleware pelindungnya.</li>
+        <li><span class="font-bold text-slate-900">M &mdash; Middleware (<code class="inline-code">app/Http/Middleware/*.php</code>):</span> Jika ditanya soal keamanan akses, buka <code class="inline-code">EnsureUserHasRole.php</code> dan tunjukkan baris pengecekan role serta perintah <code class="inline-code">abort(403)</code>.</li>
+        <li><span class="font-bold text-slate-900">C &mdash; Controller (<code class="inline-code">app/Http/Controllers/...</code>):</span> Klik nama Controller pada file rute (di editor gunakan <code class="inline-code">Ctrl + Klik</code>) untuk melompat ke method seperti <code class="inline-code">index()</code>, <code class="inline-code">create()</code>, atau <code class="inline-code">store()</code>.</li>
+        <li><span class="font-bold text-slate-900">V &mdash; View &amp; Model (<code class="inline-code">resources/views/...</code> &amp; <code class="inline-code">app/Models/...</code>):</span> Tunjukkan query Eloquent pada Model dan perintah <code class="inline-code">return view(...)</code> di akhir method Controller untuk membuka file tampilan Blade-nya.</li>
+      </ol>
+
+      <h3 class="sub-title">D. Cara Membaca Tabel Relasi Eloquent (ERD)</h3>
+      <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">belongsTo (Milik dari):</span> Tabel anak menyimpan kolom Foreign Key milik induknya (contoh: tabel <code class="inline-code">peserta</code> menyimpan <code class="inline-code">keluarga_id</code>, maka <code class="inline-code">Peserta belongsTo(Keluarga)</code>).</li>
+        <li><span class="font-bold text-slate-900">hasMany (Memiliki banyak):</span> Satu data induk terhubung ke banyak baris anak (contoh: satu Keluarga memiliki banyak anggota Peserta).</li>
+        <li><span class="font-bold text-slate-900">hasOne (Memiliki satu):</span> Relasi satu-ke-satu untuk memecah tabel induk pemeriksaan ke tabel spesifik kategori (<code class="inline-code">pemeriksaan_balita</code>, <code class="inline-code">pemeriksaan_bumil</code>, atau <code class="inline-code">pemeriksaan_lansia</code>).</li>
+        <li><span class="font-bold text-slate-900">belongsToMany (Banyak ke banyak):</span> Menggunakan tabel perantara (<em>pivot table</em>) <code class="inline-code">peserta_kegiatan</code> untuk mencatat kehadiran banyak peserta di berbagai jadwal kegiatan Posyandu.</li>
+      </ul>
+
+      <h3 class="sub-title">E. Padanan Perintah Eloquent PHP & Query SQL Mentah (PostgreSQL)</h3>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 44%;">Sintaks Eloquent PHP di Aplikasi</th>
+            <th style="width: 56%;">Terjemahan Raw Query SQL (PostgreSQL)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <pre class="bg-slate-900 text-slate-100 p-2.5 rounded text-[11px] overflow-x-auto">User::where('role', 'keluarga')
+  ->whereHas('keluarga', fn($q) =>
+      $q->where('no_kk', $noKk))
+  ->first();</pre>
+            </td>
+            <td>
+              <pre class="bg-slate-900 text-amber-200 p-2.5 rounded text-[11px] overflow-x-auto">SELECT * FROM "users" WHERE "role" = 'keluarga'
+  AND EXISTS (SELECT 1 FROM "keluarga"
+    WHERE "keluarga"."id" = "users"."keluarga_id"
+      AND "no_kk" = '1802111002700001')
+LIMIT 1;</pre>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <pre class="bg-slate-900 text-slate-100 p-2.5 rounded text-[11px] overflow-x-auto">Peserta::forPosyandu($posyanduId)
+  ->orderBy('nama')
+  ->paginate(15);</pre>
+            </td>
+            <td>
+              <pre class="bg-slate-900 text-amber-200 p-2.5 rounded text-[11px] overflow-x-auto">SELECT * FROM "peserta"
+WHERE EXISTS (SELECT 1 FROM "keluarga"
+  WHERE "keluarga"."id" = "peserta"."keluarga_id"
+    AND "posyandu_id" = 1)
+ORDER BY "nama" ASC LIMIT 15 OFFSET 0;</pre>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <pre class="bg-slate-900 text-slate-100 p-2.5 rounded text-[11px] overflow-x-auto">$kegiatan->peserta()->syncWithoutDetaching([
+  $peserta->id => ['status_kehadiran' => 'hadir']
+]);</pre>
+            </td>
+            <td>
+              <pre class="bg-slate-900 text-amber-200 p-2.5 rounded text-[11px] overflow-x-auto">INSERT INTO "peserta_kegiatan" ("kegiatan_id", "peserta_id", "status_kehadiran")
+VALUES (5, 2, 'hadir')
+ON CONFLICT ("kegiatan_id", "peserta_id")
+DO UPDATE SET "status_kehadiran" = 'hadir';</pre>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BAGIAN 4 -->
+    <section class="page-break">
+      <h2 class="section-title">4. Bedah Alur Eksekusi Step-by-Step (Code Flow Tracing)</h2>
+      <p class="text-sm text-slate-700 mb-3">
+        Bagian ini merinci urutan file, fungsi, validasi, dan operasi database saat skenario utama dijalankan. Cara membacanya adalah berurutan dari Langkah 1 hingga selesai mengikuti perjalanan data dari layar pengguna menuju database dan kembali lagi ke browser.
+      </p>
+
+      <h3 class="sub-title">Skenario 1: Alur Login Universal (Semua Role: Dinas, Puskesmas, Kader, &amp; Keluarga)</h3>
+      <div class="bg-teal-50/70 border border-teal-200 rounded-md p-3.5 mb-3 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-teal-900">Ringkasan Alur Logika (Flow Tracing):</p>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">Form Login (@csrf)</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">LoginRequest::rules()</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">LoginController::store()</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">Cek Email / No. KK</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">routes/web.php (match $user->role)</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-teal-200">Middleware Role</span>
+          <span>&rarr;</span>
+          <span class="bg-teal-700 text-white px-2 py-1 rounded font-bold">Dashboard Role Masing-masing</span>
+        </div>
+        <p class="text-[11px] text-slate-600"><span class="font-bold">Percabangan Logika Utama:</span> Di dalam <code class="inline-code">LoginController@store</code>, sistem menjalankan <code class="inline-code">filter_var($login, FILTER_VALIDATE_EMAIL)</code>. Jika <strong>Email</strong> (Dinas / Puskesmas / Kader), dijalankan <code class="inline-code">Auth::attempt()</code>. Jika <strong>No. KK</strong> (Keluarga), dijalankan <code class="inline-code">$this->authenticateFamily()</code>. Setelah sukses login, semua role dikirim ke <code class="inline-code">routes/web.php</code> (<code class="inline-code">GET /</code>) yang langsung membelokkan user ke dashboard masing-masing.</p>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 6%;">No</th>
+            <th style="width: 34%;">File / Komponen Terlibat</th>
+            <th>Proses Logika, Validasi &amp; Operasi Database</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">1</td>
+            <td><code class="inline-code">resources/views/auth/login.blade.php</code></td>
+            <td>Pengguna membuka <code class="inline-code">GET /login</code>, mengisikan kolom <code class="inline-code">login</code> (Email untuk Dinas/Puskesmas/Kader, atau 16 digit No. KK untuk Keluarga) dan <code class="inline-code">password</code>, lalu menekan tombol Masuk. Form mengirimkan data beserta token keamanan <code class="inline-code">@csrf</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">2</td>
+            <td><code class="inline-code">routes/modules/auth.php</code></td>
+            <td>Request masuk ke rute <code class="inline-code">Route::post('login', [LoginController::class, 'store'])</code> setelah melewati middleware <code class="inline-code">guest</code> (memastikan belum login) dan <code class="inline-code">ValidateCsrfToken</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">3</td>
+            <td><code class="inline-code">app/Http/Requests/LoginRequest.php</code></td>
+            <td>Method <code class="inline-code">rules()</code> memvalidasi bahwa input <code class="inline-code">login</code> dan <code class="inline-code">password</code> wajib diisi dan bertipe string. Jika kosong, langsung dikembalikan ke form login dengan pesan error.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">4</td>
+            <td><code class="inline-code">app/Http/Controllers/Auth/LoginController.php</code> (Method <code class="inline-code">store()</code>)</td>
+            <td>
+              Sistem mengecek tipe input dengan <code class="inline-code">filter_var($login, FILTER_VALIDATE_EMAIL)</code>:<br>
+              &bull; <strong>Jalur Petugas (Dinas, Puskesmas, Kader):</strong> Karena formatnya Email (<code class="inline-code">true</code>), sistem memanggil <code class="inline-code">Auth::attempt(['email' => $login, 'password' => $password])</code>.<br>
+              &bull; <strong>Jalur Keluarga:</strong> Karena bukan Email (<code class="inline-code">false</code>), sistem memanggil method privat <code class="inline-code">$this->authenticateFamily($noKk, $password)</code> yang mencari user ber-role <code class="inline-code">'keluarga'</code> dengan relasi <code class="inline-code">whereHas('keluarga', fn($q) => $q->where('no_kk', $noKk))</code>.
+            </td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">5</td>
+            <td><code class="inline-code">Database (users &amp; sessions)</code></td>
+            <td>Laravel mencocokkan password input dengan hash Bcrypt di database menggunakan <code class="inline-code">Hash::check()</code>. Jika salah, user dikembalikan (<code class="inline-code">back()->withErrors(...)</code>). Jika benar, sistem menjalankan <code class="inline-code">$request->session()->regenerate()</code> (membuat Session ID baru untuk keamanan), lalu me-redirect ke <code class="inline-code">route('home')</code> (<code class="inline-code">GET /</code>).</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">6</td>
+            <td><code class="inline-code">routes/web.php</code> (Penentu Arah Role)</td>
+            <td>
+              Di rute <code class="inline-code">GET /</code>, sistem membaca role user aktif lalu menjalankan percabangan PHP 8 <code class="inline-code">match ($user->role)</code>:<br>
+              &bull; <code class="inline-code">'dinas_kesehatan' / 'dinas'</code> &rarr; <code class="inline-code">redirect()->route('dinas.dashboard')</code><br>
+              &bull; <code class="inline-code">'tenaga_kesehatan' / 'puskesmas'</code> &rarr; cek <code class="inline-code">$user->puskesmas_id</code>, lalu ke <code class="inline-code">redirect()->route('puskesmas.dashboard')</code><br>
+              &bull; <code class="inline-code">'kader' / 'kader_posyandu'</code> &rarr; <code class="inline-code">redirect()->route('kader.dashboard')</code><br>
+              &bull; <code class="inline-code">'keluarga' / 'peserta'</code> &rarr; <code class="inline-code">redirect()->route('peserta.dashboard')</code>
+            </td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">7</td>
+            <td><code class="inline-code">app/Http/Middleware/EnsureUserHasRole.php</code> &amp; <code class="inline-code">EnsureUserIsPuskesmas.php</code></td>
+            <td>
+              Sebelum masuk ke controller tujuan, request wajib melewati gerbang keamanan:<br>
+              &bull; <strong>Dinas:</strong> dicek oleh <code class="inline-code">routes/modules/dinas.php</code> dengan middleware <code class="inline-code">role:dinas</code>.<br>
+              &bull; <strong>Puskesmas:</strong> dicek oleh <code class="inline-code">routes/modules/puskesmas.php</code> dengan <code class="inline-code">role:puskesmas</code> &amp; <code class="inline-code">EnsureUserIsPuskesmas</code>.<br>
+              &bull; <strong>Kader:</strong> dicek oleh <code class="inline-code">routes/modules/kader.php</code> dengan <code class="inline-code">role:kader</code>.<br>
+              &bull; <strong>Keluarga:</strong> dicek oleh <code class="inline-code">routes/modules/peserta.php</code> dengan <code class="inline-code">role:keluarga</code>.<br>
+              Jika role cocok, diteruskan lewat <code class="inline-code">return $next($request)</code>. Jika menyusup ke URL role lain, langsung ditolak dengan <code class="inline-code">abort(403)</code>.
+            </td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">8</td>
+            <td>Controller &amp; View Dashboard Tujuan</td>
+            <td>
+              Controller masing-masing mengambil data sesuai cakupannya dan merender tampilan Blade:<br>
+              &bull; <strong>Dinas:</strong> <code class="inline-code">DinasDashboardController@index</code> &rarr; <code class="inline-code">dinas/dashboard.blade.php</code> (rekap seluruh wilayah).<br>
+              &bull; <strong>Puskesmas:</strong> <code class="inline-code">Puskesmas\DashboardController@index</code> &rarr; <code class="inline-code">puskesmas/dashboard.blade.php</code> (data Posyandu binaan).<br>
+              &bull; <strong>Kader:</strong> <code class="inline-code">Kader\DashboardController@index</code> &rarr; <code class="inline-code">kader/dashboard.blade.php</code> (filter <code class="inline-code">forPosyandu</code>).<br>
+              &bull; <strong>Keluarga:</strong> <code class="inline-code">PesertaDashboardController</code> &rarr; <code class="inline-code">peserta/dashboard.blade.php</code> (KMS Digital anggota keluarga).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Skenario 2: Alur Kader Mencatat Hasil Pemeriksaan Balita</h3>
+      <div class="bg-blue-50/70 border border-blue-200 rounded-md p-3.5 mb-3 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-blue-900">Ringkasan Alur Logika (Flow Tracing):</p>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <span class="bg-white px-2 py-1 rounded border border-blue-200">Form Pemeriksaan</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-blue-200">PemeriksaanController::store()</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-blue-200">Cek status_aktif</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-blue-200">Auto-Match Jadwal Hari Ini</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-blue-200">DB::transaction() (Header + Detail + Pivot)</span>
+          <span>&rarr;</span>
+          <span class="bg-blue-700 text-white px-2 py-1 rounded font-bold">Kartu Kesehatan &amp; Laporan Update!</span>
+        </div>
+        <p class="text-[11px] text-slate-600"><span class="font-bold">Logika Penting yang Berjalan:</span> (1) Jika <code class="inline-code">!$peserta->status_aktif</code>, proses ditolak dengan pesan error. (2) Jika ada jadwal kegiatan tanggal itu yang masih berstatus <code class="inline-code">terjadwal</code>, otomatis di-update jadi <code class="inline-code">berlangsung</code>. (3) Data disimpan ke 3 tabel sekaligus secara atomik (<code class="inline-code">pemeriksaan</code>, <code class="inline-code">pemeriksaan_balita</code>, dan <code class="inline-code">peserta_kegiatan</code>).</p>
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 6%;">No</th>
+            <th style="width: 34%;">File / Komponen Terlibat</th>
+            <th>Proses Logika, Validasi &amp; Operasi Database</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">1</td>
+            <td><code class="inline-code">kader/pemeriksaan/create.blade.php</code></td>
+            <td>Kader membuka <code class="inline-code">GET /kader/pemeriksaan/create?peserta_id=1</code>. View menggunakan Alpine.js untuk menampilkan kolom antropometri balita (Berat Badan, Tinggi Badan, Lingkar Kepala, Status Gizi) secara dinamis, lalu mengirim form ke <code class="inline-code">POST /kader/pemeriksaan</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">2</td>
+            <td><code class="inline-code">app/Http/Controllers/Kader/PemeriksaanController.php</code></td>
+            <td>Method <code class="inline-code">store(Request $request)</code> memvalidasi input numerik (BB &gt; 0, TB, LK) serta memastikan peserta milik Posyandu kader tersebut dan memiliki <code class="inline-code">$peserta->status_aktif == true</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">3</td>
+            <td>Pencocokan Jadwal Otomatis</td>
+            <td>Sistem mencari jadwal kegiatan Posyandu pada tanggal pemeriksaan via <code class="inline-code">JadwalKegiatan::forPosyandu($posyanduId)->whereDate('tanggal_kegiatan', ...)->first()</code>. Jika status jadwal masih <code class="inline-code">terjadwal</code>, otomatis diperbarui menjadi <code class="inline-code">berlangsung</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">4</td>
+            <td>Transaksi Atomik (<code class="inline-code">DB::transaction</code>)</td>
+            <td>Seluruh penyimpanan dibungkus dalam <code class="inline-code">DB::transaction()</code> agar data konsisten: (a) <code class="inline-code">INSERT</code> ke tabel induk <code class="inline-code">pemeriksaan</code>, (b) <code class="inline-code">INSERT</code> detail medis ke tabel <code class="inline-code">pemeriksaan_balita</code>, dan (c) absensi otomatis ke tabel pivot <code class="inline-code">peserta_kegiatan</code> via <code class="inline-code">syncWithoutDetaching([$peserta->id => ['status_kehadiran' => 'hadir']])</code>.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">5</td>
+            <td>Sinkronisasi Tampilan &amp; Grafik</td>
+            <td>Redirect kembali dengan pesan sukses. Grafik pertumbuhan berat badan pada kartu kesehatan peserta langsung terbarui otomatis dan terhitung dalam rekap kegiatan.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Skenario 3: Alur Keluarga Login Menggunakan Nomor KK (Tanpa Email)</h3>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">Input Identitas:</span> Kepala atau anggota keluarga mengetikkan 16 digit Nomor Kartu Keluarga (contoh: <code class="inline-code">1802111002700001</code>) dan password pada form <code class="inline-code">/login</code>.</li>
+        <li><span class="font-bold text-slate-900">Pendeteksian Tipe Identifier:</span> Di dalam <code class="inline-code">LoginController@store</code>, fungsi <code class="inline-code">filter_var($login, FILTER_VALIDATE_EMAIL)</code> menghasilkan nilai <code class="inline-code">false</code> karena input bukan format email.</li>
+        <li>
+          <span class="font-bold text-slate-900">Eksekusi Pencarian Relasi Keluarga:</span> Sistem memanggil method privat <code class="inline-code">authenticateFamily($noKk, $password, $remember)</code> yang menjalankan query:
+          <pre class="bg-slate-900 text-slate-100 p-3 rounded mt-1.5 text-xs overflow-x-auto">User::where('role', 'keluarga')
+    ->whereHas('keluarga', fn ($q) => $q->where('no_kk', $noKk))
+    ->first();</pre>
+        </li>
+        <li><span class="font-bold text-slate-900">Verifikasi &amp; Arahkan Dashboard:</span> Jika baris user ditemukan dan <code class="inline-code">Hash::check($password, $user->password)</code> cocok, sistem memanggil <code class="inline-code">Auth::login($user, $remember)</code>. Rute <code class="inline-code">'/'</code> lalu mendeteksi role <code class="inline-code">'keluarga'</code> dan mengarahkan ke <code class="inline-code">peserta.dashboard</code> (<code class="inline-code">PesertaDashboardController@index</code>) untuk menampilkan Buku Kesehatan (KMS Digital).</li>
+      </ul>
+
+      <h3 class="sub-title">Skenario 4: Alur Aktivasi / Menonaktifkan Status Peserta</h3>
+      <div class="bg-amber-50/70 border border-amber-200 rounded-md p-3.5 mb-3 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-amber-900">Ringkasan Alur Logika (Flow Tracing):</p>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <span class="bg-white px-2 py-1 rounded border border-amber-200">Tombol di health-card.blade.php</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-amber-200">PATCH /kader/peserta/{id}/toggle-status</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-amber-200">PesertaController::toggleStatus()</span>
+          <span>&rarr;</span>
+          <span class="bg-amber-700 text-white px-2 py-1 rounded font-bold">Update status_aktif (true/false)</span>
+        </div>
+        <p class="text-[11px] text-slate-600"><span class="font-bold">Efek Logika di Sistem:</span> Saat <code class="inline-code">status_aktif = false</code>, View menyembunyikan tombol <em>Catat Pemeriksaan</em> dan <code class="inline-code">PemeriksaanController@store</code> memblokir penyimpanan baru, namun riwayat di Kartu Kesehatan tetap dapat dibuka. Kader dapat mengaktifkan kembali kapan saja.</p>
+      </div>
+
+      <h3 class="sub-title">Skenario 5: Alur Pembuatan Jadwal hingga Laporan Bulanan Puskesmas &amp; Dinas</h3>
+      <div class="bg-purple-50/70 border border-purple-200 rounded-md p-3.5 mb-3 text-xs text-slate-700 space-y-2">
+        <p class="font-bold text-purple-900">Ringkasan Alur Logika (Flow Tracing):</p>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <span class="bg-white px-2 py-1 rounded border border-purple-200">Puskesmas\KegiatanController::store()</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-purple-200">Cek Anti-Duplikasi Jadwal</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-purple-200">Kader Catat Pemeriksaan</span>
+          <span>&rarr;</span>
+          <span class="bg-white px-2 py-1 rounded border border-purple-200">LaporanBulananController::buildReportData()</span>
+          <span>&rarr;</span>
+          <span class="bg-purple-700 text-white px-2 py-1 rounded font-bold">Kirim ke Dinas Kesehatan</span>
+        </div>
+        <p class="text-[11px] text-slate-600"><span class="font-bold">Logika Penting yang Berjalan:</span> (1) Form Puskesmas menonaktifkan tombol submit saat diklik dan controller memvalidasi jadwal kembar (<code class="inline-code">posyandu_id + tanggal + nama_kegiatan</code>). (2) Fungsi <code class="inline-code">buildReportData()</code> merekap seluruh kegiatan berstatus <code class="inline-code">selesai</code> maupun yang memiliki pemeriksaan berjalan (<code class="inline-code">orWhereHas('pemeriksaans')</code>) sehingga rekap tidak bernilai 0.</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5 & 6 -->
+    <section class="page-break">
+      <h2 class="section-title">5. Bedah Sistem Keamanan & Middleware</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+        <li>
+          <span class="font-bold text-slate-900">EnsureUserHasRole.php (<code class="inline-code">role:...</code>):</span> Terletak di <code class="inline-code">app/Http/Middleware/EnsureUserHasRole.php</code>. Berfungsi memvalidasi hak akses setiap rute modular. Mendukung <em>Role Aliasing</em> yang fleksibel: <code class="inline-code">dinas &harr; dinas_kesehatan</code>, <code class="inline-code">puskesmas &harr; tenaga_kesehatan</code>, <code class="inline-code">kader &harr; kader_posyandu</code>, dan <code class="inline-code">keluarga &harr; peserta</code>. Jika role tidak cocok, eksekusi langsung dihentikan dengan respon HTTP <strong>403 Forbidden</strong>.
+        </li>
+        <li>
+          <span class="font-bold text-slate-900">EnsureUserIsPuskesmas.php (<code class="inline-code">puskesmas</code>):</span> Terletak di <code class="inline-code">app/Http/Middleware/EnsureUserIsPuskesmas.php</code>. Memastikan akun tidak hanya ber-role tenaga kesehatan, tetapi juga terikat secara sah dengan kolom <code class="inline-code">puskesmas_id</code>.
+        </li>
+        <li>
+          <span class="font-bold text-slate-900">Data Isolation (Multi-Tenant Scoping):</span> Model <code class="inline-code">Peserta</code> mendefinisikan local scope <code class="inline-code">scopeForPosyandu($query, $posyanduId)</code> yang menyaring data melalui relasi keluarga. Seluruh query pada controller Kader wajib memakai scope ini sehingga Kader Posyandu A tidak pernah bisa melihat atau mengubah data Posyandu B.
+        </li>
+      </ul>
+
+      <h2 class="section-title">6. Struktur Database & Hubungan Relasi Model (ERD)</h2>
+      <p class="text-sm text-slate-700 mb-3">
+        Database PostgreSQL SIPANDU dirancang dengan hierarki wilayah bertingkat dari atas ke bawah: <code class="inline-code">dinas_kesehatan &rarr; puskesmas &rarr; posyandu &rarr; keluarga &rarr; peserta</code>, dengan tabel <code class="inline-code">users</code> yang terikat ke unit kerja masing-masing.
+      </p>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Model Eloquent</th>
+            <th style="width: 22%;">Tabel Database</th>
+            <th>Relasi Utama (Eloquent Relationships)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">User</td>
+            <td class="font-mono">users</td>
+            <td><code class="inline-code">belongsTo(Puskesmas)</code>, <code class="inline-code">belongsTo(Posyandu)</code>, <code class="inline-code">belongsTo(Keluarga)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">Puskesmas</td>
+            <td class="font-mono">puskesmas</td>
+            <td><code class="inline-code">hasMany(Posyandu)</code>, <code class="inline-code">hasMany(LaporanBulanan)</code>, <code class="inline-code">belongsTo(DinasKesehatan)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">Posyandu</td>
+            <td class="font-mono">posyandu</td>
+            <td><code class="inline-code">belongsTo(Puskesmas)</code>, <code class="inline-code">hasMany(Keluarga)</code>, <code class="inline-code">hasMany(JadwalKegiatan)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">Keluarga</td>
+            <td class="font-mono">keluarga</td>
+            <td><code class="inline-code">belongsTo(Posyandu)</code>, <code class="inline-code">hasMany(Peserta)</code>, <code class="inline-code">hasOne(User)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">Peserta</td>
+            <td class="font-mono">peserta</td>
+            <td><code class="inline-code">belongsTo(Keluarga)</code>, <code class="inline-code">hasMany(Pemeriksaan)</code>, <code class="inline-code">hasMany(Imunisasi)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">JadwalKegiatan</td>
+            <td class="font-mono">kegiatan</td>
+            <td><code class="inline-code">belongsTo(Posyandu)</code>, <code class="inline-code">hasMany(Pemeriksaan)</code>, <code class="inline-code">belongsToMany(Peserta)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">Pemeriksaan</td>
+            <td class="font-mono">pemeriksaan</td>
+            <td><code class="inline-code">belongsTo(Peserta)</code>, <code class="inline-code">belongsTo(JadwalKegiatan)</code>, <code class="inline-code">hasOne(PemeriksaanBalita / Bumil / Lansia)</code></td>
+          </tr>
+          <tr>
+            <td class="font-mono font-bold text-teal-800">PemeriksaanBalita / Bumil / Lansia</td>
+            <td class="font-mono">pemeriksaan_balita / bumil / lansia</td>
+            <td><code class="inline-code">belongsTo(Pemeriksaan)</code> (Detail medis spesifik tiap kategori sasaran)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BAGIAN 7 & 8 -->
+    <section class="page-break">
+      <h2 class="section-title">7. Simulasi Pertanyaan Sidang & Kunci Jawaban</h2>
+      <div class="space-y-4 text-sm text-slate-700">
+        
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q1: "Bagaimana cara sistem mengamankan hak akses agar Kader tidak bisa membuka halaman Puskesmas atau Dinas?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Sistem menerapkan middleware berlapis. Seluruh rute internal dilindungi middleware <code class="inline-code">auth</code> untuk memastikan sesi aktif, lalu dikelompokkan berdasarkan modul di <code class="inline-code">routes/modules/</code> dan diproteksi middleware <code class="inline-code">role:...</code> (<code class="inline-code">EnsureUserHasRole.php</code>). Middleware memeriksa <code class="inline-code">$request->user()->role</code> dan mencocokkannya dengan parameter rute. Jika Kader mencoba membuka URL <code class="inline-code">/dinas</code> atau <code class="inline-code">/puskesmas</code>, sistem memutus eksekusi dengan <code class="inline-code">abort(403, 'Unauthorized')</code>.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q2: "Mengapa akun keluarga bisa login menggunakan No. KK, sementara petugas menggunakan Email? Di mana kodenya?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Kode tersebut berada di <code class="inline-code">App\Http\Controllers\Auth\LoginController.php</code> pada method <code class="inline-code">store()</code> menggunakan teknik <em>Dual Identifier Authentication</em>. Sistem memeriksa input dengan <code class="inline-code">filter_var($login, FILTER_VALIDATE_EMAIL)</code>. Jika berformat email, sistem menjalankan standar <code class="inline-code">Auth::attempt()</code>. Jika berupa angka 16 digit No. KK, sistem memanggil method privat <code class="inline-code">authenticateFamily()</code> yang mencari relasi keluarga berdasarkan <code class="inline-code">no_kk</code> lalu memverifikasi password dengan <code class="inline-code">Hash::check()</code>.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q3: "Bagaimana data kesehatan balita, ibu hamil, dan lansia disimpan? Mengapa tidak dijadikan satu tabel saja?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Kami menerapkan normalisasi database dengan pola <em>Header-Detail (Class Table Inheritance)</em>. Tabel induk <code class="inline-code">pemeriksaan</code> menyimpan metadata umum transaksi (tanggal, peserta, kegiatan), sedangkan variabel medis spesifik dipecah ke tabel <code class="inline-code">pemeriksaan_balita</code>, <code class="inline-code">pemeriksaan_bumil</code>, dan <code class="inline-code">pemeriksaan_lansia</code>. Tujuannya mencegah pemborosan kolom <code class="inline-code">NULL</code> (<em>sparse columns</em>), menjaga integritas tipe data, dan memudahkan penambahan kategori sasaran baru di masa depan.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q4: "Jika kader mencatat pemeriksaan, bagaimana data tersebut bisa otomatis masuk ke laporan bulanan Puskesmas dan Dinas?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Alurnya berantai: saat Kader menyimpan pemeriksaan di <code class="inline-code">PemeriksaanController@store</code>, data langsung terikat pada <code class="inline-code">kegiatan_id</code> jadwal Posyandu dan mencatat kehadiran peserta di tabel pivot <code class="inline-code">peserta_kegiatan</code>. Saat Puskesmas membuat laporan di <code class="inline-code">Puskesmas\LaporanBulananController@store</code>, fungsi <code class="inline-code">buildReportData()</code> mengagregasi seluruh data pertemuan Posyandu binaannya dalam bulan tersebut. Begitu status laporan diubah menjadi <code class="inline-code">dikirim</code>, Dinas Kesehatan dapat langsung meninjaunya secara <em>real-time</em>.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q5: "Apa yang terjadi jika peserta posyandu dinonaktifkan? Apakah datanya hilang dari database?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Data tidak dihapus (<em>Soft Deactivation</em>), melainkan menggunakan kolom boolean <code class="inline-code">status_aktif</code> pada tabel <code class="inline-code">peserta</code>. Riwayat kesehatan tetap tersimpan utuh dan dapat diakses kapan saja. Pembatasan hanya berlaku pada penginputan pemeriksaan baru selama status nonaktif, dan Kader dapat mengaktifkannya kembali satu kali klik lewat tombol <strong>Aktifkan Kembali Peserta</strong>.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-4 rounded-md">
+          <p class="font-bold text-slate-900">Q6: "Bagaimana Anda mencegah data Posyandu satu tertukar dengan Posyandu lain di akun Kader?"</p>
+          <p class="mt-1.5"><span class="font-bold text-teal-800">Jawaban:</span> Menggunakan prinsip <em>Multi-Tenancy Scoping</em> lewat local query scope <code class="inline-code">Peserta::forPosyandu($request->user()->posyandu_id)</code>. Setiap query SQL otomatis menyertakan filter <code class="inline-code">WHERE posyandu_id = ?</code> sehingga secara sistematis Kader hanya dapat mengakses data wilayah Posyandu tempatnya bertugas.</p>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">8. Urutan Rekomendasi Alur Demo Saat Presentasi</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+        <li><span class="font-bold text-slate-900">Akun Dinas Kesehatan (<code class="inline-code">dinas@gmail.com</code>):</span> Tunjukkan dashboard wilayah (jumlah Puskesmas, Posyandu, total warga terpantau), menu manajemen Puskesmas, dan fitur unggah materi Edukasi.</li>
+        <li><span class="font-bold text-slate-900">Akun Puskesmas (<code class="inline-code">puskesmas@gmail.com</code>):</span> Tunjukkan pengelolaan unit Posyandu, pembuatan jadwal kegiatan Posyandu, dan pembuatan akun petugas Kader.</li>
+        <li><span class="font-bold text-slate-900">Akun Kader Posyandu (<code class="inline-code">kader@gmail.com</code>):</span> Tunjukkan jadwal kegiatan hari ini, demonstrasikan fitur aktivasi kembali peserta nonaktif, catat pemeriksaan baru untuk Balita, tunjukkan grafik pertumbuhan berat badan yang langsung naik otomatis, lalu selesaikan pertemuan dengan catatan evaluasi.</li>
+        <li><span class="font-bold text-slate-900">Akun Keluarga / Peserta (Login No. KK: <code class="inline-code">1802111002700001</code>):</span> Tekankan kemudahan masyarakat login tanpa email cukup dengan 16 digit No. KK. Tunjukkan Buku Kesehatan (KMS Digital), grafik tumbuh kembang anak, dan jadwal Posyandu berikutnya.</li>
+        <li><span class="font-bold text-slate-900">Kembali ke Puskesmas &amp; Dinas (Penutupan End-to-End):</span> Tunjukkan laporan bulanan di Puskesmas yang otomatis ter-update dari input Kader tadi, kirim laporan ke Dinas, lalu buka di akun Dinas Kesehatan untuk membuktikan integrasi data <em>real-time</em>.</li>
+      </ol>
+    </section>
+
+    <div class="mt-10 pt-4 border-t border-slate-200 text-center text-xs text-slate-400">
+      Panduan Presentasi &amp; Bedah Sistem SIPANDU &bull; Siap Cetak PDF
+    </div>
+
+  </div>
+
+</body>
+</html>

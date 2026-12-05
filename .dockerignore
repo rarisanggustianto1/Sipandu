@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.ai
+.env
+.env.*
+.neon
+neon.ts
+node_modules
+vendor
+tests
+storage/app/public
+storage/logs
+public/build
+public/hot

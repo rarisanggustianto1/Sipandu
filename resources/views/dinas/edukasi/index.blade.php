@@ -224,11 +224,11 @@
             @forelse ($daftarEdukasi as $item)
                 @php
                     $rawGambar = $item->gambar ?? $item->gambar_sampul ?? $item->thumbnail ?? $item->image ?? null;
-                    $gambarUrl = '';
-                    if ($rawGambar) {
+                    $gambarUrl = $item->gambar_url ?? '';
+                    if (! $gambarUrl && $rawGambar) {
                         $gambarUrl = \Illuminate\Support\Str::startsWith($rawGambar, ['http://', 'https://', '/'])
                             ? $rawGambar
-                            : asset('storage/' . ltrim($rawGambar, '/'));
+                            : \Illuminate\Support\Facades\Storage::disk('public')->url(ltrim($rawGambar, '/'));
                     }
                     $tanggalPreview = $item->tanggal_publikasi ?? $item->published_at ?? $item->created_at ?? null;
                     $tanggalFormatted = $tanggalPreview ? \Carbon\Carbon::parse($tanggalPreview)->translatedFormat('d M Y') : '-';

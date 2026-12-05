@@ -4,9 +4,14 @@ namespace App\Http\Controllers\Dinas;
 
 use App\Http\Controllers\Controller;
 use App\Models\Dinas\Edukasi;
+use App\Services\VercelBlobStorage;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use LogicException;
 use Smalot\PdfParser\Parser;
 
 class EdukasiController extends Controller
@@ -34,7 +39,7 @@ class EdukasiController extends Controller
             ],
         ]);
 
-        $parser = new Parser();
+        $parser = new Parser;
 
         try {
             $pdf = $parser->parseFile(
@@ -66,7 +71,7 @@ class EdukasiController extends Controller
             ->with('success', 'PDF berhasil diimpor. Periksa dan edit isi artikel sebelum menyimpan.');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, VercelBlobStorage $blobStorage): RedirectResponse
     {
         $validated = $request->validate([
             'judul' => 'required|string|max:255',
@@ -75,14 +80,20 @@ class EdukasiController extends Controller
                 'required',
                 Rule::in(['umum', 'balita', 'ibu_hamil', 'lansia']),
             ],
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            // Keep uploads below Vercel's 4.5 MB Function request-body limit.
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'tanggal_publikasi' => 'nullable|date',
             'status_aktif' => 'required|boolean',
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')
-                ->store('edukasi', 'public');
+            $uploadedImage = $request->file('gambar');
+
+            if (! $uploadedImage instanceof UploadedFile) {
+                throw new LogicException('The uploaded education image is unavailable.');
+            }
+
+            $validated['gambar'] = $blobStorage->upload($uploadedImage);
         }
 
         Edukasi::create($validated);
@@ -97,7 +108,7 @@ class EdukasiController extends Controller
         return view('dinas.edukasi.edit', compact('edukasi'));
     }
 
-    public function update(Request $request, Edukasi $edukasi)
+    public function update(Request $request, Edukasi $edukasi, VercelBlobStorage $blobStorage): RedirectResponse
     {
         $validated = $request->validate([
             'judul' => 'required|string|max:255',
@@ -106,23 +117,26 @@ class EdukasiController extends Controller
                 'required',
                 Rule::in(['umum', 'balita', 'ibu_hamil', 'lansia']),
             ],
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'tanggal_publikasi' => 'nullable|date',
             'status_aktif' => 'required|boolean',
         ]);
 
         if ($request->hasFile('gambar')) {
-            $newImage = $request->file('gambar')
-                ->store('edukasi', 'public');
+            $uploadedImage = $request->file('gambar');
+
+            if (! $uploadedImage instanceof UploadedFile) {
+                throw new LogicException('The uploaded education image is unavailable.');
+            }
 
             $oldImage = $edukasi->gambar;
 
-            $validated['gambar'] = $newImage;
+            $validated['gambar'] = $blobStorage->upload($uploadedImage);
 
             $edukasi->update($validated);
 
             if ($oldImage) {
-                Storage::disk('public')->delete($oldImage);
+                $this->deleteImage($oldImage, $blobStorage);
             }
         } else {
             unset($validated['gambar']);
@@ -134,18 +148,29 @@ class EdukasiController extends Controller
             ->with('success', 'Artikel edukasi berhasil diperbarui.');
     }
 
-    public function destroy(Edukasi $edukasi)
+    public function destroy(Edukasi $edukasi, VercelBlobStorage $blobStorage): RedirectResponse
     {
         $gambar = $edukasi->gambar;
 
         $edukasi->delete();
 
         if ($gambar) {
-            Storage::disk('public')->delete($gambar);
+            $this->deleteImage($gambar, $blobStorage);
         }
 
         return redirect()
             ->route('dinas.edukasi.index')
             ->with('success', 'Artikel edukasi berhasil dihapus.');
+    }
+
+    private function deleteImage(string $image, VercelBlobStorage $blobStorage): void
+    {
+        if (Str::startsWith($image, ['http://', 'https://'])) {
+            $blobStorage->deleteIfOwned($image);
+
+            return;
+        }
+
+        Storage::disk('public')->delete($image);
     }
 }

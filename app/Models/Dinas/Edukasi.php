@@ -3,6 +3,8 @@
 namespace App\Models\Dinas;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Edukasi extends Model
 {
@@ -21,4 +23,17 @@ class Edukasi extends Model
         'tanggal_publikasi' => 'date',
         'status_aktif' => 'boolean',
     ];
+
+    public function getGambarUrlAttribute(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+
+        if (Str::startsWith($this->gambar, ['http://', 'https://', '/'])) {
+            return $this->gambar;
+        }
+
+        return Storage::disk('public')->url($this->gambar);
+    }
 }

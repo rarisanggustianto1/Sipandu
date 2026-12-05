@@ -92,7 +92,7 @@
                     'ringkasan' => \Illuminate\Support\Str::limit(strip_tags($item->isi), 120),
                     'penulis' => 'Dinas Kesehatan',
                     'tanggal' => $item->tanggal_publikasi ? \Carbon\Carbon::parse($item->tanggal_publikasi)->translatedFormat('d F Y') : \Carbon\Carbon::parse($item->created_at)->translatedFormat('d F Y'),
-                    'gambar' => $item->gambar ?? 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=600&auto=format&fit=crop',
+                    'gambar' => $item->gambar_url ?? 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=600&auto=format&fit=crop',
                 ];
             });
         } else {

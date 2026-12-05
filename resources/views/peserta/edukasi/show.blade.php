@@ -28,7 +28,7 @@
             },
             'tanggal' => isset($edukasi->tanggal_publikasi) ? \Carbon\Carbon::parse($edukasi->tanggal_publikasi)->translatedFormat('d F Y') : '12 Oktober 2026',
             'penulis' => 'Dinas Kesehatan Kab. Pesawaran',
-            'gambar' => $edukasi->gambar ?? 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop',
+            'gambar' => $edukasi?->gambar_url ?? 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop',
             'isi' => $edukasi->isi ?? '
                 <p class="mb-4">Seribu hari pertama kehidupan (1000 HPK) dimulai sejak terjadinya pembuahan di dalam rahim ibu hingga anak berusia 2 tahun (24 bulan). Periode ini sering disebut sebagai <strong>periode emas (golden period)</strong> karena pada masa inilah pertumbuhan dan perkembangan organ vital anak terjadi dengan sangat cepat.</p>
                 <h4 class="text-lg font-bold text-gray-800 mt-6 mb-2">Mengapa 1000 HPK Sangat Krusial?</h4>

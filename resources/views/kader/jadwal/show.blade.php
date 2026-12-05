@@ -28,7 +28,7 @@
         </section>
 
         @if ($jadwal->status === 'terjadwal')
-            <form method="POST" action="{{ route('kader.jadwal.start', $jadwal) }}" class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+            <form method="POST" action="{{ route('kader.jadwal.start', $jadwal) }}" onsubmit="const btn = this.querySelector('button'); if (btn) btn.disabled = true;" class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
                 @csrf
                 <h2 class="font-bold text-teal-950">
                     {{ $jadwal->tanggal_kegiatan?->isToday() ? 'Pertemuan hari ini siap dimulai' : 'Pertemuan terjadwal siap dimulai' }}

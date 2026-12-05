@@ -56,13 +56,15 @@
                             <button class="mt-4 rounded-xl border border-teal-700 px-4 py-2.5 text-sm font-bold text-teal-800 transition hover:bg-teal-50">Absen sebagai Petugas</button>
                         </form>
                     @endunless
-                    <a href="{{ route('kader.pemeriksaan.create', ['kegiatan_id' => $jadwal->id]) }}" class="flex min-h-32 flex-col justify-between rounded-xl border border-teal-100 bg-white p-4 transition hover:border-teal-300">
-                        <span>
-                            <span class="block font-bold text-slate-800">Catat pemeriksaan</span>
-                            <span class="mt-1 block text-sm text-slate-500">Pilih peserta dan catat hasil pemeriksaan kegiatan ini.</span>
-                        </span>
-                        <span class="mt-4 inline-flex w-fit rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Mulai mencatat</span>
-                    </a>
+                    @if ($jadwal->petugas->contains('id', auth()->id()))
+                        <a href="{{ route('kader.pemeriksaan.create', ['kegiatan_id' => $jadwal->id]) }}" class="flex min-h-32 flex-col justify-between rounded-xl border border-teal-100 bg-white p-4 transition hover:border-teal-300">
+                            <span>
+                                <span class="block font-bold text-slate-800">Catat pemeriksaan</span>
+                                <span class="mt-1 block text-sm text-slate-500">Pilih peserta dan catat hasil pemeriksaan kegiatan ini.</span>
+                            </span>
+                            <span class="mt-4 inline-flex w-fit rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Mulai mencatat</span>
+                        </a>
+                    @endif
                 </div>
             </section>
 
@@ -147,7 +149,7 @@
             </div>
         </section>
 
-        @if ($pertemuanAktif)
+        @if ($jadwal->status === 'berlangsung')
             <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div class="mb-4 border-b border-slate-100 pb-3">
                     <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Langkah Terakhir</span>

@@ -1,3 +1,8 @@
+@extends('layouts.app')
+
+@section('title', isset($imunisasi) ? '— Edit Imunisasi' : '— Tambah Imunisasi')
+
+@section('content')
 @php
     $isEdit = isset($imunisasi);
     $currentStatus = strtolower(old('status', $imunisasi->status ?? 'terjadwal'));
@@ -6,10 +11,20 @@
     $defaultPemberian = old('tanggal_pemberian', isset($imunisasi->tanggal_pemberian) ? \Carbon\Carbon::parse($imunisasi->tanggal_pemberian)->format('Y-m-d') : '');
 @endphp
 
-<form action="{{ $isEdit ? route('puskesmas.imunisasi.update', $imunisasi) : route('puskesmas.imunisasi.store') }}"
-      method="POST"
-      id="form-imunisasi"
-      class="space-y-5">
+<div class="mx-auto max-w-4xl pb-8">
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
+        <div class="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">{{ $isEdit ? 'Edit Imunisasi' : 'Tambah Imunisasi' }}</h1>
+                <p class="mt-1 text-sm text-slate-500">Catat jadwal dan riwayat imunisasi peserta.</p>
+            </div>
+            <a href="{{ route('puskesmas.imunisasi.index') }}" class="text-sm font-semibold text-teal-700 hover:underline">Kembali</a>
+        </div>
+
+        <form action="{{ $isEdit ? route('puskesmas.imunisasi.update', $imunisasi) : route('puskesmas.imunisasi.store') }}"
+              method="POST"
+              id="form-imunisasi"
+              class="space-y-5">
     @csrf
     @if($isEdit)
         @method('PUT')
@@ -164,3 +179,6 @@ document.addEventListener('DOMContentLoaded', function () {
     syncImunisasiRules();
 });
 </script>
+    </section>
+</div>
+@endsection

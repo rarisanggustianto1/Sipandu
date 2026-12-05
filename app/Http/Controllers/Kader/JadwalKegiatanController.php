@@ -135,7 +135,7 @@ class JadwalKegiatanController extends Controller
             ->forPosyandu($request->user()->posyandu_id)
             ->findOrFail($id);
 
-        abort_unless(in_array($jadwal->status, ['berlangsung', 'terjadwal']), 403, 'Pertemuan ini sudah selesai.');
+        abort_unless($jadwal->status === 'berlangsung', 403, 'Pertemuan ini belum dimulai atau sudah selesai.');
 
         $validated = $request->validate([
             'catatan_laporan' => ['nullable', 'string', 'max:10000'],

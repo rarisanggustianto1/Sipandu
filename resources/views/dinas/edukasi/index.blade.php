@@ -29,7 +29,7 @@
         transition: all 0.2s ease;
     }
     .edukasi-preview-card:hover {
-        border-color: #0f766e;
+        border-color: #064e4a;
         box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
         transform: translateY(-2px);
     }

@@ -31,7 +31,7 @@
                     'status' => 'ready',
                     'match' => 'puskesmas.posyandu.*',
                     'url' => route('puskesmas.posyandu.index'),
-                    'accent' => 'text-emerald-600',
+                    'accent' => 'text-teal-500',
                 ],
                 [
                     'label' => 'Data Keluarga & Peserta',

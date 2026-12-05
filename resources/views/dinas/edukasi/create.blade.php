@@ -28,7 +28,7 @@
     }
     .pdf-dropzone:hover {
         background-color: #e2e8f0;
-        border-color: #0f766e;
+        border-color: #064e4a;
     }
 </style>
 

@@ -22,8 +22,8 @@
         select,
         textarea
     ):focus {
-        border-color: #0f766e;
-        outline: 3px solid rgb(15 118 110 / 16%);
+        border-color: #064e4a;
+        outline: 3px solid rgb(6 78 74 / 16%);
         outline-offset: 1px;
     }
 
@@ -57,7 +57,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 0 1.25rem;
-        background: #14b8a6;
+        background: var(--sipandu-primary-gradient);
     }
 
     .dinas-sidebar-brand .dinas-sidebar-close {
@@ -93,8 +93,8 @@
 
     .dinas-sidebar nav a:hover,
     .dinas-sidebar nav a[aria-current="page"] {
-        background: var(--sipandu-primary-soft, #f0fdfa);
-        color: var(--sipandu-primary, #0f766e);
+        background: var(--sipandu-primary-gradient);
+        color: #ffffff;
     }
 
     .dinas-sidebar-footer {
@@ -127,8 +127,14 @@
     }
 
     .dinas-sidebar-account:hover {
-        border-color: #99f6e4;
-        background: #f0fdfa;
+        border-color: var(--sipandu-primary);
+        background: var(--sipandu-primary-gradient);
+        color: #ffffff;
+    }
+
+    .dinas-sidebar-account:hover .dinas-sidebar-account-name,
+    .dinas-sidebar-account:hover .dinas-sidebar-account-caption {
+        color: #ffffff;
     }
 
     .dinas-sidebar-account-avatar {
@@ -138,8 +144,8 @@
         flex: 0 0 auto;
         place-items: center;
         border-radius: 9999px;
-        background: #ccfbf1;
-        color: #0f766e;
+        background: var(--sipandu-primary-gradient);
+        color: #ffffff;
         font-weight: 700;
     }
 
@@ -329,7 +335,7 @@
 
     .dinas-sidebar ~ .container .card .number,
     .dinas-sidebar ~ .container .summary-card h2 {
-        color: var(--sipandu-primary, #0f766e);
+        color: var(--sipandu-primary, #064e4a);
     }
 
     .dinas-sidebar ~ main .table-wrapper,
@@ -434,8 +440,8 @@
     .dinas-sidebar ~ main .btn:not(.btn-danger):not(.btn-edit):not(.btn-delete):not(.btn-secondary),
     .dinas-sidebar ~ .container .btn-primary,
     .dinas-sidebar ~ .container .btn:not(.btn-danger):not(.btn-edit):not(.btn-delete):not(.btn-secondary) {
-        border-color: var(--sipandu-primary, #0f766e);
-        background: var(--sipandu-primary, #0f766e);
+        border-color: var(--sipandu-primary);
+        background: var(--sipandu-primary-gradient);
         color: #ffffff;
     }
 
@@ -443,8 +449,8 @@
     .dinas-sidebar ~ main .btn:not(.btn-danger):not(.btn-edit):not(.btn-delete):not(.btn-secondary):hover,
     .dinas-sidebar ~ .container .btn-primary:hover,
     .dinas-sidebar ~ .container .btn:not(.btn-danger):not(.btn-edit):not(.btn-delete):not(.btn-secondary):hover {
-        border-color: var(--sipandu-primary-hover, #115e59);
-        background: var(--sipandu-primary-hover, #115e59);
+        border-color: var(--sipandu-primary-hover);
+        background: var(--sipandu-primary-gradient);
     }
 
     .dinas-sidebar ~ main .btn-secondary,
@@ -465,9 +471,9 @@
 
     .dinas-sidebar ~ main .btn-edit,
     .dinas-sidebar ~ .container .btn-edit {
-        border-color: #99f6e4;
-        background: #f0fdfa;
-        color: #0f766e;
+        border-color: var(--sipandu-primary);
+        background: var(--sipandu-primary-gradient);
+        color: #ffffff;
     }
 
     .dinas-sidebar ~ main form :is(
@@ -497,10 +503,10 @@
     .dinas-sidebar ~ .container .alert,
     .dinas-sidebar ~ .container .success,
     .dinas-sidebar ~ .container .info {
-        border: 1px solid #99f6e4;
+        border: 1px solid var(--sipandu-primary);
         border-radius: 0.75rem;
-        background: #f0fdfa;
-        color: #115e59;
+        background: var(--sipandu-primary-gradient);
+        color: #ffffff;
     }
 
     .dinas-sidebar ~ main .error,
@@ -511,7 +517,7 @@
     .dinas-sidebar ~ main .back,
     .dinas-sidebar ~ main a:not(.btn),
     .dinas-sidebar ~ .container a:not(.btn) {
-        color: var(--sipandu-primary, #0f766e);
+        color: var(--sipandu-primary, #064e4a);
     }
 
     .dinas-sidebar ~ main .pagination,
@@ -549,7 +555,7 @@
             border: 1px solid #cbd5e1;
             border-radius: 0.75rem;
             background: #ffffff;
-            color: #0f766e;
+            color: #064e4a;
             font: inherit;
             font-weight: 600;
         }

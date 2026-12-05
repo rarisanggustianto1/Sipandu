@@ -16,9 +16,221 @@
     --sipandu-border: #e2e8f0;
     --sipandu-heading: #0f172a;
     --sipandu-muted: #64748b;
-    --sipandu-primary: #0f766e;
-    --sipandu-primary-hover: #115e59;
-    --sipandu-primary-soft: #f0fdfa;
+    --sipandu-primary: #064e4a;
+    --sipandu-primary-hover: #0a5c57;
+    --sipandu-primary-soft: #064e4a;
+    --sipandu-primary-gradient: linear-gradient(135deg, #064e4a 0%, #08716b 55%, #0d7d76 100%);
+}
+
+.sipandu-green-gradient {
+    background: var(--sipandu-primary-gradient) !important;
+    border-color: var(--sipandu-primary) !important;
+    color: #ffffff !important;
+}
+
+:is(
+    [class~="text-emerald-700"],
+    [class~="text-emerald-800"],
+    [class~="text-green-600"],
+    [class~="text-teal-50"],
+    [class~="text-teal-50/55"],
+    [class~="text-teal-50/70"],
+    [class~="text-teal-100"],
+    [class~="text-teal-100/55"],
+    [class~="text-teal-200"],
+    [class~="text-teal-300"],
+    [class~="text-teal-500"],
+    [class~="text-teal-600"],
+    [class~="text-teal-700"],
+    [class~="text-teal-800"],
+    [class~="text-teal-900"],
+    [class~="text-teal-950"]
+) {
+    color: #064e4a !important;
+}
+
+:is(
+    [class~="hover:text-teal-600"],
+    [class~="hover:text-teal-700"],
+    [class~="hover:text-teal-800"],
+    [class~="hover:text-teal-900"],
+    [class~="hover:text-teal-950"]
+):hover {
+    color: #064e4a !important;
+}
+
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    [class~="hover:bg-emerald-600"]:hover,
+    [class~="hover:bg-teal-50"]:hover,
+    [class~="hover:bg-teal-50/40"]:hover,
+    [class~="hover:bg-teal-100"]:hover,
+    [class~="hover:bg-teal-600"]:hover,
+    [class~="hover:bg-teal-700"]:hover,
+    [class~="hover:bg-teal-800"]:hover
+) {
+    background: var(--sipandu-primary-gradient) !important;
+    border-color: var(--sipandu-primary) !important;
+    color: #ffffff !important;
+}
+
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    .sipandu-green-gradient
+) [class*="text-teal-"],
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    .sipandu-green-gradient
+) [class*="text-emerald-"],
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    .sipandu-green-gradient
+) [class*="text-green-"] {
+    color: #ffffff !important;
+}
+
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    .sipandu-green-gradient
+) [class~="bg-white"][class*="text-teal-"],
+:is(
+    [class~="bg-emerald-50"],
+    [class~="bg-emerald-50/80"],
+    [class~="bg-emerald-100"],
+    [class~="bg-emerald-500"],
+    [class~="bg-emerald-600"],
+    [class~="bg-teal-50"],
+    [class~="bg-teal-50/50"],
+    [class~="bg-teal-50/60"],
+    [class~="bg-teal-50/70"],
+    [class~="bg-teal-100"],
+    [class~="bg-teal-100/70"],
+    [class~="bg-teal-400"],
+    [class~="bg-teal-400/20"],
+    [class~="bg-teal-500"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-teal-900/60"],
+    .sipandu-green-gradient
+) [class~="bg-white"] [class*="text-teal-"] {
+    color: #064e4a !important;
+}
+
+:is(
+    [class~="border-emerald-100"],
+    [class~="border-emerald-200"],
+    [class~="border-teal-100"],
+    [class~="border-teal-200"],
+    [class~="border-teal-200/60"],
+    [class~="border-teal-300"],
+    [class~="border-teal-400"],
+    [class~="border-teal-600"],
+    [class~="border-teal-700"],
+    [class~="border-teal-700/50"],
+    [class~="hover:border-teal-100"]:hover,
+    [class~="hover:border-teal-200"]:hover,
+    [class~="hover:border-teal-300"]:hover,
+    [class~="hover:border-teal-400"]:hover
+) {
+    border-color: #064e4a !important;
+}
+
+:is(
+    [class~="ring-emerald-200"],
+    [class~="ring-teal-200"],
+    [class~="focus:ring-teal-500"]:focus,
+    [class~="focus:ring-teal-600"]:focus,
+    [class~="focus:ring-teal-600/10"]:focus,
+    [class~="focus:ring-teal-600/20"]:focus,
+    [class~="focus:ring-teal-700"]:focus,
+    [class~="focus:ring-teal-700/10"]:focus,
+    [class~="focus:ring-teal-700/20"]:focus
+) {
+    --tw-ring-color: #064e4a !important;
+}
+
+[class~="shadow-teal-500/20"] {
+    --tw-shadow-color: rgb(6 78 74 / 20%) !important;
 }
 
 form :is(
@@ -37,8 +249,8 @@ form :is(
     select,
     textarea
 ):focus {
-    border-color: #0f766e;
-    outline: 3px solid rgb(15 118 110 / 16%);
+    border-color: #064e4a;
+    outline: 3px solid rgb(6 78 74 / 16%);
     outline-offset: 1px;
 }
 

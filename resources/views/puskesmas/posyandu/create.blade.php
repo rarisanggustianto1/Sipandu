@@ -46,7 +46,7 @@
             </div>
 
             <div class="flex gap-3">
-                <button type="submit" class="rounded-md px-4 py-2 text-sm font-medium text-white bg-emerald-500 hover:bg-emerald-600 transition-colors">Simpan Posyandu</button>
+                <button type="submit" class="rounded-md px-4 py-2 text-sm font-medium text-white bg-teal-500 hover:bg-teal-600 transition-colors">Simpan Posyandu</button>
                 <a href="{{ route('puskesmas.posyandu.index') }}"
                    class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Batal</a>
             </div>

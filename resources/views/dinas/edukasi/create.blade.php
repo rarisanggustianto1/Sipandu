@@ -10,6 +10,26 @@
         margin-right: 0.75rem;
         cursor: pointer;
     }
+
+    /* Kotak dropzone abu-abu lembut untuk Import PDF */
+    .pdf-dropzone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.625rem;
+        padding: 3rem 1.5rem;
+        background-color: #f1f5f9;
+        border: 2px dashed #cbd5e1;
+        border-radius: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .pdf-dropzone:hover {
+        background-color: #e2e8f0;
+        border-color: #064e4a;
+    }
 </style>
 
 <div class="pb-10">

@@ -8,8 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans text-slate-900 antialiased">
-    <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-6"
-          style="background: linear-gradient(135deg, #064e4a 0%, #08716b 55%, #0d7d76 100%);">
+    <main class="sipandu-green-gradient relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-6">
         <div class="pointer-events-none absolute inset-0 opacity-20"
              style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.18) 0 1px, transparent 1px), radial-gradient(circle at 80% 70%, rgba(255,255,255,.12) 0 1px, transparent 1px); background-size: 44px 44px, 62px 62px;"></div>
 
@@ -22,24 +21,23 @@
         </a>
 
         <div class="relative z-[1] grid w-full max-w-[760px] overflow-hidden rounded-2xl bg-white p-2 shadow-[0_24px_80px_rgba(2,44,42,.38)] md:grid-cols-[1fr_1.06fr]">
-            <section class="hidden min-h-[430px] flex-col justify-between rounded-xl px-9 py-7 text-white md:flex"
-                     style="background: linear-gradient(155deg, #123b3a 0%, #0a5c57 100%);">
+            <section class="sipandu-green-gradient hidden min-h-[430px] flex-col justify-between rounded-xl px-9 py-7 text-white md:flex">
                 <x-sipandu-brand subtitle="Kesehatan Keluarga" light />
 
                 <div>
-                    <div class="mb-5 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-teal-200">
+                    <div class="mb-5 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 12h5l2-3 3 6 2-3h5"/>
                         </svg>
                     </div>
                     <h2 class="text-xl font-extrabold leading-snug">PANTAU KESEHATAN<br>KELUARGA ANDA</h2>
-                    <p class="mt-3 max-w-[250px] text-xs leading-5 text-teal-50/70">
+                    <p class="mt-3 max-w-[250px] text-xs leading-5 text-white/80">
                         Meluncurkan layanan kesehatan di jangkauan Posyandu untuk memantau tumbuh kembang dan kebutuhan kesehatan keluarga Anda.
                     </p>
                 </div>
 
-                <div class="flex items-center justify-between text-[9px] text-teal-100/55">
+                <div class="flex items-center justify-between text-[9px] text-white/75">
                     <span>Kementerian Kesehatan RI</span>
                     <span>Laporkan Bug & Masukan</span>
                 </div>

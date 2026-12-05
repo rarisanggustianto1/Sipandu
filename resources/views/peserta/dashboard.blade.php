@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-gradient-to-r from-teal-900 to-teal-700 p-6 text-white">
+        <div class="sipandu-green-gradient rounded-3xl p-6 text-white">
             <p class="text-sm text-teal-100">{{ $keluarga->posyandu->nama_posyandu }}</p>
             <h1 class="mt-2 text-2xl font-black">Dashboard</h1>
             <p class="mt-2 text-sm text-teal-50">Halo, {{ $keluarga->nama_kepala_keluarga }}. Pantau pemeriksaan terbaru setiap anggota keluarga di sini.</p>

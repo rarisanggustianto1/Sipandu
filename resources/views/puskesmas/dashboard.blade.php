@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-6">
 
-    <section class="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-teal-900 to-emerald-700 p-6 text-white sm:flex-row sm:items-center">
+    <section class="flex flex-col justify-between gap-4 rounded-3xl bg-teal-500 p-6 text-white sm:flex-row sm:items-center">
         <div>
             <p class="text-sm text-teal-100">{{ auth()->user()->puskesmas?->nama_puskesmas ?? 'Puskesmas' }}</p>
             <h1 class="mt-1 text-2xl font-black">Dashboard</h1>
@@ -65,7 +65,7 @@
                 @foreach ($pesertaPerKategori as $kategori => $total)
                     <div class="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
                         <span class="text-sm font-medium text-slate-700">{{ ucfirst($kategori) }}</span>
-                        <span class="rounded-full bg-emerald-500 px-3 py-1 text-xs font-semibold text-white">{{ $total }}</span>
+                        <span class="rounded-full bg-teal-500 px-3 py-1 text-xs font-semibold text-white">{{ $total }}</span>
                     </div>
                 @endforeach
             </div>

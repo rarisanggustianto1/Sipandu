@@ -18,7 +18,7 @@
 </style>
 
 <div class="space-y-8 pb-8">
-    <header class="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-teal-900 to-emerald-700 p-6 text-white sm:flex-row sm:items-center">
+    <header class="sipandu-green-gradient flex flex-col justify-between gap-4 rounded-3xl p-6 text-white sm:flex-row sm:items-center">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <p class="text-sm text-teal-100">{{ auth()->user()->dinasKesehatan?->nama_dinas ?? 'Dinas Kesehatan' }}</p>

@@ -36,10 +36,10 @@
         <svg viewBox="0 0 400 205" role="img" aria-label="{{ $title }} per pertemuan" class="mt-4 h-52 w-full">
             <line x1="24" y1="156" x2="376" y2="156" stroke="#cbd5e1" stroke-width="1" />
             @if ($coordinates->count() > 1)
-                <polyline points="{{ $coordinates->map(fn (array $point): string => $point['x'].','.$point['y'])->implode(' ') }}" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="{{ $coordinates->map(fn (array $point): string => $point['x'].','.$point['y'])->implode(' ') }}" fill="none" stroke="#064e4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
             @endif
             @foreach ($coordinates as $index => $point)
-                <circle cx="{{ $point['x'] }}" cy="{{ $point['y'] }}" r="5" fill="#0f766e" />
+                <circle cx="{{ $point['x'] }}" cy="{{ $point['y'] }}" r="5" fill="#064e4a" />
                 <text x="{{ $point['x'] }}" y="180" text-anchor="middle" fill="#64748b" font-size="11">P{{ $index + 1 }}</text>
             @endforeach
         </svg>

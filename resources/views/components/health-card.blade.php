@@ -59,10 +59,10 @@
         ->map(fn (array $titik): string => $titik['x'].','.$titik['y'])
         ->implode(' ');
     $kategoriWarna = match ($peserta->kategori) {
-        'balita' => 'from-teal-700 to-emerald-600',
+        'balita' => 'sipandu-green-gradient',
         'ibu_hamil' => 'from-rose-700 to-orange-500',
         'lansia' => 'from-indigo-700 to-violet-600',
-        default => 'from-teal-700 to-emerald-600',
+        default => 'sipandu-green-gradient',
     };
     $kategoriLatar = match ($peserta->kategori) {
         'balita' => 'bg-teal-50 text-teal-800 ring-teal-200',
@@ -263,9 +263,9 @@
                         @foreach ([50, 120, 190] as $garisY)
                             <line x1="48" y1="{{ $garisY }}" x2="672" y2="{{ $garisY }}" stroke="#e2e8f0" stroke-dasharray="4 5" />
                         @endforeach
-                        <polyline points="{{ $titikGarisGrafik }}" fill="none" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
+                        <polyline points="{{ $titikGarisGrafik }}" fill="none" stroke="#064e4a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
                         @foreach ($koordinatGrafik as $titik)
-                            <circle cx="{{ $titik['x'] }}" cy="{{ $titik['y'] }}" r="6" fill="#ffffff" stroke="#0f766e" stroke-width="4">
+                            <circle cx="{{ $titik['x'] }}" cy="{{ $titik['y'] }}" r="6" fill="#ffffff" stroke="#064e4a" stroke-width="4">
                                 <title>{{ $titik['tanggal']?->format('d M Y') }}: {{ $titik['berat_badan'] }} kg</title>
                             </circle>
                         @endforeach

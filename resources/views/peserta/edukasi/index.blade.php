@@ -119,7 +119,7 @@
         </header>
 
         <!-- ── Banner Sorotan / Edukasi Utama ────────────────────────── -->
-        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-800 to-teal-600 text-white p-6 sm:p-8 shadow-sm">
+        <div class="sipandu-green-gradient relative overflow-hidden rounded-2xl text-white p-6 sm:p-8 shadow-sm">
             <div class="relative z-10 max-w-2xl space-y-3">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-900/60 text-teal-200 text-xs font-semibold backdrop-blur-sm border border-teal-700/50">
                     <svg class="w-3.5 h-3.5 text-teal-300" fill="currentColor" viewBox="0 0 20 20">

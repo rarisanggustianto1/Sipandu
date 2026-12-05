@@ -218,6 +218,20 @@ class PuskesmasPortalTest extends TestCase
             ->assertForbidden();
 
         $this->actingAs($kader)
+            ->post(route('kader.pemeriksaan.store'), [
+                'peserta_id' => $participant->id,
+                'kegiatan_id' => $kegiatan->id,
+                'tanggal_pemeriksaan' => '2026-11-08',
+                'berat_badan' => 12.5,
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseMissing('pemeriksaan', [
+            'peserta_id' => $participant->id,
+            'kegiatan_id' => $kegiatan->id,
+        ]);
+
+        $this->actingAs($kader)
             ->put(route('kader.jadwal.attendance', $kegiatan), [
                 'kehadiran' => [
                     $participant->id => 'hadir',
@@ -291,6 +305,32 @@ class PuskesmasPortalTest extends TestCase
         $this->assertSame(1, (int) $laporan->peserta_hadir_count);
         $this->assertSame(1, (int) $laporan->pemeriksaans_count);
         $this->assertSame(1, (int) $laporan->petugas_hadir_count);
+    }
+
+    public function test_kader_cannot_finish_a_future_scheduled_meeting(): void
+    {
+        $this->travelTo(now()->startOfDay());
+
+        $kader = User::where('email', 'kader@gmail.com')->firstOrFail();
+        $jadwal = JadwalKegiatan::create([
+            'posyandu_id' => $kader->posyandu_id,
+            'nama_kegiatan' => 'Pertemuan Mendatang',
+            'jenis_kegiatan' => 'Posyandu Rutin',
+            'tanggal_kegiatan' => today()->addDay()->toDateString(),
+            'status' => 'terjadwal',
+        ]);
+
+        $this->actingAs($kader)
+            ->post(route('kader.jadwal.finish', $jadwal), [
+                'catatan_laporan' => 'Tidak boleh selesai sebelum dimulai.',
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('kegiatan', [
+            'id' => $jadwal->id,
+            'status' => 'terjadwal',
+            'catatan_laporan' => null,
+        ]);
     }
 
     public function test_examination_from_kader_menu_is_attached_to_the_only_active_meeting_today(): void

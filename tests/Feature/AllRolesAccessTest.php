@@ -34,7 +34,7 @@ class AllRolesAccessTest extends TestCase
             $response = $this->actingAs($dinasUser)->get($url);
             $response->assertOk()
                 ->assertSee('images/sipandu-logo.png')
-                ->assertSee('class="dinas-sidebar"', false)
+                ->assertSee('id="sidebar"', false)
                 ->assertDontSee('📊')
                 ->assertDontSee('🏥')
                 ->assertDontSee('📖');

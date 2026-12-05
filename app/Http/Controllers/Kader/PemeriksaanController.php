@@ -75,9 +75,9 @@ class PemeriksaanController extends Controller
                 ->findOrFail($request->integer('kegiatan_id'));
 
             abort_unless(
-                in_array($kegiatan->status, ['terjadwal', 'berlangsung'], true),
+                $this->canRecordForMeeting($kegiatan, $request->user()->id),
                 403,
-                'Pemeriksaan tidak dapat dicatat pada pertemuan Posyandu yang sudah selesai.',
+                'Anda harus hadir sebagai petugas pada pertemuan yang sedang berlangsung sebelum mencatat pemeriksaan.',
             );
         }
 
@@ -105,10 +105,6 @@ class PemeriksaanController extends Controller
             }
         }
 
-        if ($kegiatan && $kegiatan->status === 'terjadwal') {
-            $kegiatan->update(['status' => 'berlangsung']);
-        }
-
         return view('kader.pemeriksaan.create', compact('peserta', 'pesertaTerpilih', 'kegiatan'));
     }
 
@@ -133,11 +129,13 @@ class PemeriksaanController extends Controller
         if ($request->filled('kegiatan_id')) {
             $kegiatan = JadwalKegiatan::query()
                 ->forPosyandu($request->user()->posyandu_id)
-                ->find($request->integer('kegiatan_id'));
-        }
+                ->findOrFail($request->integer('kegiatan_id'));
 
-        if ($kegiatan && $kegiatan->status === 'terjadwal') {
-            $kegiatan->update(['status' => 'berlangsung']);
+            abort_unless(
+                $this->canRecordForMeeting($kegiatan, $request->user()->id),
+                403,
+                'Anda harus hadir sebagai petugas pada pertemuan yang sedang berlangsung sebelum mencatat pemeriksaan.',
+            );
         }
 
         $categoryRules = match ($peserta->kategori) {
@@ -177,31 +175,16 @@ class PemeriksaanController extends Controller
         ]);
 
         if ($kegiatan === null) {
-            $kegiatan = JadwalKegiatan::query()
+            $matchingMeetings = JadwalKegiatan::query()
                 ->forPosyandu($request->user()->posyandu_id)
                 ->whereDate('tanggal_kegiatan', $validated['tanggal_pemeriksaan'])
-                ->latest('id')
-                ->first();
-        }
-
-        if ($kegiatan === null) {
-            $kegiatan = JadwalKegiatan::query()
-                ->forPosyandu($request->user()->posyandu_id)
                 ->where('status', 'berlangsung')
-                ->latest('id')
-                ->first();
-        }
+                ->limit(2)
+                ->get();
 
-        if ($kegiatan === null && $validated['tanggal_pemeriksaan'] === today()->toDateString()) {
-            $kegiatan = JadwalKegiatan::query()
-                ->forPosyandu($request->user()->posyandu_id)
-                ->whereDate('tanggal_kegiatan', today())
-                ->latest('id')
-                ->first();
-        }
-
-        if ($kegiatan && $kegiatan->status === 'terjadwal') {
-            $kegiatan->update(['status' => 'berlangsung']);
+            if ($matchingMeetings->count() === 1) {
+                $kegiatan = $matchingMeetings->first();
+            }
         }
 
         DB::transaction(function () use ($validated, $peserta, $kegiatan): void {
@@ -395,5 +378,14 @@ class PemeriksaanController extends Controller
         return redirect()
             ->route('kader.pemeriksaan.index')
             ->with('success', 'Data pemeriksaan berhasil dihapus.');
+    }
+
+    private function canRecordForMeeting(JadwalKegiatan $kegiatan, int $userId): bool
+    {
+        return $kegiatan->status === 'berlangsung'
+            && $kegiatan->petugas()
+                ->wherePivot('status_kehadiran', 'hadir')
+                ->whereKey($userId)
+                ->exists();
     }
 }

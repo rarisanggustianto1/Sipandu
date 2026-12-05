@@ -77,7 +77,8 @@ class HealthRecordSynchronizationTest extends TestCase
         $this->actingAs($kader)
             ->get(route('kader.peserta.index'))
             ->assertOk()
-            ->assertSee('Kartu kesehatan')
+            ->assertSee('Data Peserta Posyandu')
+            ->assertSee('Detail peserta')
             ->assertSee(route('kader.peserta.show', $sinta), escape: false);
 
         $this->actingAs($kader)
@@ -108,7 +109,7 @@ class HealthRecordSynchronizationTest extends TestCase
             ->assertSee('images/sipandu-logo.png');
     }
 
-    public function test_kader_sees_separate_attendance_and_examination_actions_during_an_active_meeting(): void
+    public function test_kader_sees_examination_action_after_checking_in_to_an_active_meeting(): void
     {
         $kader = User::where('email', 'kader@gmail.com')->firstOrFail();
         $jadwal = JadwalKegiatan::create([
@@ -125,6 +126,16 @@ class HealthRecordSynchronizationTest extends TestCase
             ->assertOk()
             ->assertSee('Kehadiran petugas')
             ->assertSee('Absen sebagai Petugas')
+            ->assertDontSee('Catat pemeriksaan')
+            ->assertSee('Selesaikan Pertemuan');
+
+        $this->actingAs($kader)
+            ->post(route('kader.jadwal.check-in', $jadwal))
+            ->assertRedirect(route('kader.jadwal.show', $jadwal));
+
+        $this->actingAs($kader)
+            ->get(route('kader.jadwal.show', $jadwal))
+            ->assertOk()
             ->assertSee('Catat pemeriksaan')
             ->assertSee('Selesaikan Pertemuan');
     }
@@ -382,7 +393,8 @@ class HealthRecordSynchronizationTest extends TestCase
             'jenis_kelamin' => 'P',
             'tanggal_lahir' => '2024-01-01',
             'kategori' => 'balita',
-        ])->assertRedirect(route('peserta.data.show', Peserta::where('nik', '1871010101240099')->firstOrFail()));
+        ])->assertRedirect(route('peserta.keluarga.index'))
+            ->assertSessionHas('success', 'Anggota keluarga berhasil ditambahkan.');
 
         $this->assertDatabaseHas('peserta', [
             'nik' => '1871010101240099',
